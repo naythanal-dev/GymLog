@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>IronLog: Beat The Log Book</title>
+  <title>IronLog: Progressive Overload Beast</title>
+  
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts (Inter & Orbitron for aggressive high-contrast text) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
-  <!-- FontAwesome for high-quality icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <script>
@@ -18,20 +19,20 @@
       darkMode: 'class',
       theme: {
         extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#10b981', // Hypertrophy emerald
+              600: '#059669',
+              accent: '#f59e0b', // Target amber
+              danger: '#ef4444',
+              bgDark: '#0b0f19'
+            }
+          },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             mono: ['Orbitron', 'monospace'],
-          },
-          animation: {
-            'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'bounce-soft': 'bounce 2s infinite',
-            'shimmer': 'shimmer 2s infinite linear',
-          },
-          keyframes: {
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
-            }
           }
         }
       }
@@ -39,45 +40,37 @@
   </script>
   
   <style>
-    /* Custom Scrollbars */
+    /* Premium custom scrollbars */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #0b0f19;
+      background: #090d16;
     }
     ::-webkit-scrollbar-thumb {
       background: #1e293b;
-      border-radius: 4px;
+      border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #3b82f6;
+      background: #10b981;
     }
     
-    /* Glowing fire and success effects */
-    .glow-beaten {
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-      border-color: #10b981 !important;
+    /* Neon micro glows */
+    .neon-border-green {
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
     }
-    .glow-hyper {
-      box-shadow: 0 0 25px rgba(245, 158, 11, 0.6);
-      border-color: #f59e0b !important;
+    .neon-border-amber {
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
     }
-    .text-glow-green {
-      text-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
-    }
-    .text-glow-orange {
-      text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    .glass-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
     
-    /* Custom range indicator dots */
-    .range-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    /* Canvas Overlay for Confetti Particles */
+    /* Confetti Canvas Overlay */
     #confetti-canvas {
       position: fixed;
       top: 0;
@@ -85,358 +78,512 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 100;
+      z-index: 999;
+    }
+    
+    /* Disable default pull-to-refresh on mobile devices */
+    body {
+      overscroll-behavior-y: contain;
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950 min-h-screen flex flex-col antialiased pb-20 md:pb-6">
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-brand-500 selection:text-slate-950 min-h-screen flex flex-col antialiased pb-24 md:pb-6">
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Top Global Header -->
-  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <div class="w-10 h-10 bg-gradient-to-br from-amber-500 via-orange-600 to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-950/40">
-        <i class="fa-solid fa-fire-flame-curved text-xl text-white"></i>
+  <!-- Header Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-900/60 px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-950/30">
+        <i class="fa-solid fa-bolt text-lg text-slate-950"></i>
       </div>
       <div>
-        <h1 class="font-mono text-base font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-red-500">IRONLOG</h1>
-        <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Progressive Overload Coach</p>
+        <h1 class="font-mono text-lg font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">IRONLOG</h1>
+        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-extrabold">Progressive Overload Beast</p>
       </div>
     </div>
     
     <div class="flex items-center gap-2">
-      <!-- Sync Status Indicator -->
-      <div id="sync-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-300">
+      <!-- Sync Indicator -->
+      <div id="sync-status" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300">
         <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse" id="sync-dot"></span>
-        <span id="sync-text">Connecting...</span>
-      </div>
-      <!-- Stats Summary (Quick view) -->
-      <div class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-emerald-400 text-xs font-bold">
-        <i class="fa-solid fa-crown"></i>
-        <span>Streak: <span id="header-streak">0</span> d</span>
+        <span id="sync-text" class="font-semibold text-[10px] uppercase tracking-wider">Syncing...</span>
       </div>
     </div>
   </header>
 
+  <!-- Main Content Wrapper -->
   <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
 
-    <section id="dashboard-view" class="flex flex-col gap-6">
+    <!-- TAB 1: HOME & DASHBOARD -->
+    <section id="tab-view-home" class="tab-pane flex flex-col gap-6">
       
-      <!-- Current Schedule & Dynamic Action Card -->
-      <div class="bg-gradient-to-r from-slate-900 to-slate-850 border border-slate-800 rounded-2xl p-6 relative overflow-hidden shadow-2xl">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Premium Dynamic Schedule Wheel Card -->
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden shadow-2xl">
+        <div class="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
         
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-2">
-            <span class="px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase text-amber-400 bg-amber-950/40 border border-amber-800/60 rounded-full">Current Rolling Schedule</span>
+            <span class="px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase text-brand-500 bg-brand-500/10 border border-brand-500/20 rounded-full">6-Day Rolling Cycle</span>
             <h2 class="text-2xl md:text-3xl font-black font-mono text-slate-100 flex items-center gap-2">
-              <span id="dashboard-current-day-num" class="text-orange-500">DAY 1</span>: 
-              <span id="dashboard-current-day-name">Torso A</span>
+              <span id="current-day-badge" class="text-brand-500">DAY 1</span>: 
+              <span id="current-day-name" class="text-slate-100">Torso A</span>
             </h2>
-            <p class="text-slate-400 text-sm max-w-xl">
-              Beat your previous scores to force muscle hypertrophy. Your rolling 6-day cycle adapts automatically upon completing each workout.
+            <p class="text-slate-400 text-xs max-w-xl leading-relaxed">
+              Every day counts. This tracking matrix adapts automatically. Complete today's session to push your hypertrophy target to the next stage.
             </p>
           </div>
           
-          <button onclick="startCurrentWorkout()" class="group relative px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl font-bold text-slate-950 shadow-xl shadow-emerald-950/40 transition hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
-            <span class="absolute inset-0 w-full h-full bg-white/20 rounded-xl blur-md opacity-0 group-hover:opacity-100 transition duration-300"></span>
-            <i class="fa-solid fa-dumbbell text-xl animate-bounce-soft"></i>
-            <span class="text-lg uppercase tracking-wider font-extrabold">START WORKOUT</span>
+          <button id="btn-start-action" onclick="startRollingWorkout()" class="group relative px-6 py-3.5 bg-gradient-to-r from-brand-500 to-emerald-600 rounded-xl font-bold text-slate-950 shadow-xl shadow-emerald-950/20 transition hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5">
+            <i id="start-action-icon" class="fa-solid fa-dumbbell text-base"></i>
+            <span id="start-action-text" class="text-sm uppercase tracking-wider font-extrabold">START TODAY'S WORKOUT</span>
           </button>
         </div>
 
-        <!-- Schedule Visual Timeline -->
-        <div class="mt-6 pt-6 border-t border-slate-800/80 grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
-          <div id="timeline-day-1" class="timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition">
+        <!-- 6-Day Rolling Timeline (Grid) -->
+        <div class="mt-6 pt-6 border-t border-slate-800/60 grid grid-cols-3 md:grid-cols-6 gap-2.5 text-center">
+          <div id="timeline-box-1" onclick="changeActiveTimelineDay(1)" class="cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Day 1</span>
-            <span class="text-xs font-semibold text-slate-300 truncate">Torso A</span>
+            <span class="text-xs font-bold text-slate-300 truncate">Torso A</span>
           </div>
-          <div id="timeline-day-2" class="timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition">
+          <div id="timeline-box-2" onclick="changeActiveTimelineDay(2)" class="cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Day 2</span>
-            <span class="text-xs font-semibold text-slate-300 truncate">Limbs B</span>
+            <span class="text-xs font-bold text-slate-300 truncate">Limbs B</span>
           </div>
-          <div id="timeline-day-3" class="timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition">
+          <div id="timeline-box-3" onclick="changeActiveTimelineDay(3)" class="cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Day 3</span>
-            <span class="text-xs font-semibold text-slate-400 flex items-center justify-center gap-1"><i class="fa-solid fa-couch text-[10px]"></i> Rest</span>
+            <span class="text-xs font-bold text-slate-400 flex items-center justify-center gap-1"><i class="fa-solid fa-mug-hot text-[10px] text-amber-500"></i> Rest</span>
           </div>
-          <div id="timeline-day-4" class="timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition">
+          <div id="timeline-box-4" onclick="changeActiveTimelineDay(4)" class="cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Day 4</span>
-            <span class="text-xs font-semibold text-slate-300 truncate">Torso B</span>
+            <span class="text-xs font-bold text-slate-300 truncate">Torso B</span>
           </div>
-          <div id="timeline-day-5" class="timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition">
+          <div id="timeline-box-5" onclick="changeActiveTimelineDay(5)" class="cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Day 5</span>
-            <span class="text-xs font-semibold text-slate-300 truncate">Full Body</span>
+            <span class="text-xs font-bold text-slate-300 truncate">Full Body</span>
           </div>
-          <div id="timeline-day-6" class="timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition">
+          <div id="timeline-box-6" onclick="changeActiveTimelineDay(6)" class="cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Day 6</span>
-            <span class="text-xs font-semibold text-slate-400 flex items-center justify-center gap-1"><i class="fa-solid fa-couch text-[10px]"></i> Rest</span>
-          </div>
-        </div>
-
-        <!-- Cycle Controls -->
-        <div class="mt-4 flex flex-wrap gap-2 items-center justify-between text-xs">
-          <span class="text-slate-400">Not doing the auto-scheduled day? Switch template manually:</span>
-          <div class="flex gap-1">
-            <button onclick="setCycleDay(1)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">Torso A</button>
-            <button onclick="setCycleDay(2)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">Limbs B</button>
-            <button onclick="completeRestDayDirectly(3)" class="px-2 py-1 bg-amber-950/40 text-amber-400 hover:bg-amber-900/40 border border-amber-800/40 rounded">Skip Rest (Day 3)</button>
-            <button onclick="setCycleDay(4)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">Torso B</button>
-            <button onclick="setCycleDay(5)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">Full Body</button>
-            <button onclick="completeRestDayDirectly(6)" class="px-2 py-1 bg-amber-950/40 text-amber-400 hover:bg-amber-900/40 border border-amber-800/40 rounded">Skip Rest (Day 6)</button>
+            <span class="text-xs font-bold text-slate-400 flex items-center justify-center gap-1"><i class="fa-solid fa-mug-hot text-[10px] text-amber-500"></i> Rest</span>
           </div>
         </div>
       </div>
 
-      <!-- Motivation Widgets & Streak metrics -->
+      <!-- Visual Analytics Row -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        
-        <!-- Scoreboard card: Beast Overload Ratio -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <!-- Log Beat Metric -->
+        <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Log Book Beat Ratio</p>
-              <h3 id="stat-beat-ratio" class="text-3xl font-mono font-black text-emerald-400 mt-1">0%</h3>
+              <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Log Book Beat Ratio</p>
+              <h3 id="stat-overload-ratio" class="text-3xl font-mono font-black text-brand-500 mt-1">0%</h3>
             </div>
-            <div class="w-10 h-10 bg-emerald-950/60 border border-emerald-800 rounded-lg flex items-center justify-center text-emerald-400">
-              <i class="fa-solid fa-chart-line"></i>
+            <div class="w-9 h-9 bg-brand-500/10 border border-brand-500/20 rounded-lg flex items-center justify-center text-brand-500">
+              <i class="fa-solid fa-chart-line-up"></i>
             </div>
           </div>
           <p class="text-xs text-slate-400 mt-4 leading-relaxed">
-            Percentage of sets in your last 5 workouts where you successfully overloaded. Aim for <strong class="text-emerald-300">100%</strong>!
+            Percentage of sets in your last 5 workouts where you successfully overloaded.
           </p>
         </div>
 
-        <!-- Streak Card -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <!-- Streak Counter -->
+        <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Workout Consistency</p>
-              <h3 id="stat-streak" class="text-3xl font-mono font-black text-orange-500 mt-1">0 Days</h3>
+              <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Consistency Streak</p>
+              <h3 id="stat-days-streak" class="text-3xl font-mono font-black text-amber-500 mt-1">0 Days</h3>
             </div>
-            <div class="w-10 h-10 bg-orange-950/60 border border-orange-800 rounded-lg flex items-center justify-center text-orange-500">
-              <i class="fa-solid fa-fire"></i>
+            <div class="w-9 h-9 bg-amber-500/10 border border-amber-500/20 rounded-lg flex items-center justify-center text-amber-500">
+              <i class="fa-solid fa-fire-flame-curved"></i>
             </div>
           </div>
           <p class="text-xs text-slate-400 mt-4 leading-relaxed">
-            Your current consecutive workout streak. Every session logged adds fire to your streak!
+            Your current consecutive workouts tracked. Keep the fire burning inside the gym!
           </p>
         </div>
 
-        <!-- Total Lift Volume / Level Badge -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <!-- Overload Rank Tier -->
+        <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Overload Level</p>
-              <h3 id="stat-level" class="text-3xl font-mono font-black text-purple-400 mt-1">Beast Initiate</h3>
+              <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Beast Status</p>
+              <h3 id="stat-rank-badge" class="text-lg font-mono font-black text-indigo-400 mt-1.5 uppercase tracking-wide">Beast Initiate</h3>
             </div>
-            <div class="w-10 h-10 bg-purple-950/60 border border-purple-800 rounded-lg flex items-center justify-center text-purple-400">
-              <i class="fa-solid fa-gavel"></i>
+            <div class="w-9 h-9 bg-indigo-500/10 border border-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400">
+              <i class="fa-solid fa-trophy"></i>
             </div>
           </div>
           <p class="text-xs text-slate-400 mt-4 leading-relaxed">
-            Calculated rank based on total registered logs & progressive overload achievements. Keep crushing sets!
+            Your rank rises as you record more progressive overload records.
           </p>
         </div>
       </div>
 
-      <!-- Visual Log History & Progressive Overload charts -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <!-- History and Graphs Panel -->
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h3 class="text-lg font-bold font-mono text-slate-200 uppercase tracking-wide flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left text-amber-500"></i> Overload Progress History
+            <h3 class="text-base font-bold font-mono text-slate-100 uppercase tracking-wide flex items-center gap-2">
+              <i class="fa-solid fa-history text-brand-500"></i> LOG BOOK PERFORMANCE TRENDS
             </h3>
-            <p class="text-xs text-slate-400">Your recent workouts and your progressive overload track record</p>
+            <p class="text-xs text-slate-400">Select an exercise to analyze your progressive overload trend</p>
           </div>
-          <div class="flex gap-2 text-xs">
-            <select id="history-filter" onchange="renderHistoryList()" class="bg-slate-800 border border-slate-700 text-slate-200 rounded px-2.5 py-1 focus:outline-none focus:border-amber-500">
-              <option value="all">All Exercises</option>
-              <option value="Shoulder + Incline DB Press">Shoulder + Incline DB Press</option>
-              <option value="Weighted Neutral Pull-Up">Weighted Neutral Pull-Up</option>
-              <option value="Incline Chest Fly">Incline Chest Fly</option>
-              <option value="Weighted Pull (Row)">Weighted Pull (Row)</option>
-              <option value="Lying Row">Lying Row</option>
-              <option value="Lateral Raise">Lateral Raise</option>
-              <option value="Rear Delt Raise">Rear Delt Raise</option>
-              <option value="Weighted Dips">Weighted Dips</option>
-              <option value="Incline DB Curl">Incline DB Curl</option>
-              <option value="Skull Crushers">Skull Crushers</option>
-              <option value="Nordic Curl">Nordic Curl</option>
-              <option value="Bulgarian Split Squat">Bulgarian Split Squat</option>
-              <option value="Romanian Deadlift">Romanian Deadlift</option>
-              <option value="Standing Calf Raise">Standing Calf Raise</option>
-              <option value="Preacher Curl">Preacher Curl</option>
-              <option value="Hammer Curl">Hammer Curl</option>
-              <option value="Upper Lying Row">Upper Lying Row</option>
+          
+          <div>
+            <select id="exercise-trend-select" onchange="renderHistoryCharts()" class="w-full sm:w-auto bg-slate-900 border border-slate-800 text-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-brand-500">
+              <!-- Dynamically populated -->
             </select>
-            <button onclick="resetAllHistoryLogs()" class="text-red-400 hover:text-red-300 transition px-2 py-1 border border-red-950 bg-red-950/20 hover:bg-red-950/50 rounded flex items-center gap-1">
-              <i class="fa-solid fa-trash-can"></i> Reset Logs
-            </button>
           </div>
         </div>
 
-        <!-- Render chart for chosen exercise -->
-        <div id="chart-container" class="mb-6 h-48 bg-slate-950 rounded-xl p-4 border border-slate-800 flex flex-col justify-end relative">
-          <!-- Live SVG Chart Rendered dynamically -->
-          <div id="chart-fallback-text" class="absolute inset-0 flex items-center justify-center text-slate-500 text-xs">
-            Log at least 2 workouts for this exercise to generate overload curve charts
+        <!-- Live SVG Line Graph -->
+        <div id="chart-panel" class="mb-6 h-52 bg-slate-950/60 rounded-xl p-4 border border-slate-900 relative flex flex-col justify-end">
+          <div id="chart-placeholder" class="absolute inset-0 flex items-center justify-center text-center text-slate-500 text-xs px-4">
+            Select an exercise with at least 2 logged sessions to plot your progressive overload path.
           </div>
-          <svg id="history-svg-chart" class="w-full h-full hidden"></svg>
+          <svg id="trend-line-chart" class="w-full h-full hidden"></svg>
         </div>
 
-        <!-- History Workout Cards List -->
-        <div id="history-container" class="space-y-3 max-h-[400px] overflow-y-auto pr-1">
-          <!-- Loaded Dynamically -->
-          <div class="text-center py-8 text-slate-500 text-sm">
-            <i class="fa-solid fa-file-circle-minus text-3xl mb-2 text-slate-600"></i>
-            <p>No workout logs found yet. Start your first session to capture logs!</p>
+        <!-- Scrollable History Feed -->
+        <div>
+          <h4 class="text-xs font-bold font-mono text-slate-400 uppercase tracking-wider mb-3">Previous Logs Timeline</h4>
+          <div id="history-feed-container" class="space-y-3 max-h-[350px] overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Log Workout Section (Shown when active) -->
-    <section id="active-workout-view" class="hidden flex flex-col gap-6">
-      
-      <!-- Back button and title -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="flex items-center gap-3">
-          <button onclick="confirmExitWorkout()" class="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+    <!-- TAB 2: ROUTINES & CUSTOM EXERCISE MANAGER -->
+    <section id="tab-view-routines" class="tab-pane hidden flex flex-col gap-6">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+          <div>
+            <h2 class="text-xl font-mono font-black text-slate-100 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-folder-open text-brand-500"></i> EXERCISE CONFIGURATOR
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Add, edit, or customize exercises. The targets recalculate automatically to keep you progressive overloading.
+            </p>
+          </div>
+          <button onclick="openAddExerciseModal()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-brand-500 font-bold rounded-lg text-xs tracking-wider uppercase transition flex items-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Add Custom Exercise
+          </button>
+        </div>
+
+        <!-- Training Days Explorer Accordion -->
+        <div class="space-y-4 mt-6">
+          
+          <!-- Loop through active training days -->
+          <div class="border border-slate-900 rounded-xl bg-slate-900/10 overflow-hidden">
+            <div class="p-4 bg-slate-900/40 flex items-center justify-between cursor-pointer" onclick="toggleRoutineAccordion(1)">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-xs font-mono font-bold flex items-center justify-center">D1</span>
+                <div>
+                  <h4 class="font-mono text-sm font-black text-slate-200">Torso A</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5" id="exercise-count-1">0 Exercises</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform" id="arrow-routine-1"></i>
+            </div>
+            <div id="routine-list-1" class="p-4 space-y-2 hidden border-t border-slate-900 bg-slate-950/40">
+              <!-- Exercises appended here -->
+            </div>
+          </div>
+
+          <div class="border border-slate-900 rounded-xl bg-slate-900/10 overflow-hidden">
+            <div class="p-4 bg-slate-900/40 flex items-center justify-between cursor-pointer" onclick="toggleRoutineAccordion(2)">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-xs font-mono font-bold flex items-center justify-center">D2</span>
+                <div>
+                  <h4 class="font-mono text-sm font-black text-slate-200">Limbs B</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5" id="exercise-count-2">0 Exercises</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform" id="arrow-routine-2"></i>
+            </div>
+            <div id="routine-list-2" class="p-4 space-y-2 hidden border-t border-slate-900 bg-slate-950/40">
+              <!-- Exercises appended here -->
+            </div>
+          </div>
+
+          <!-- Day 3 is Rest (Static Info for completeness) -->
+          <div class="border border-slate-900 rounded-xl bg-slate-900/10 p-4 flex items-center justify-between opacity-60">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20 text-xs font-mono font-bold flex items-center justify-center">D3</span>
+              <div>
+                <h4 class="font-mono text-sm font-black text-slate-200">Rest / Recovery</h4>
+                <p class="text-[10px] text-slate-400 mt-0.5">Focus on nutrition, deep sleep and active mobility.</p>
+              </div>
+            </div>
+            <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 font-bold px-2.5 py-1 rounded">No Gym Required</span>
+          </div>
+
+          <div class="border border-slate-900 rounded-xl bg-slate-900/10 overflow-hidden">
+            <div class="p-4 bg-slate-900/40 flex items-center justify-between cursor-pointer" onclick="toggleRoutineAccordion(4)">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-xs font-mono font-bold flex items-center justify-center">D4</span>
+                <div>
+                  <h4 class="font-mono text-sm font-black text-slate-200">Torso B</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5" id="exercise-count-4">0 Exercises</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform" id="arrow-routine-4"></i>
+            </div>
+            <div id="routine-list-4" class="p-4 space-y-2 hidden border-t border-slate-900 bg-slate-950/40">
+              <!-- Exercises appended here -->
+            </div>
+          </div>
+
+          <div class="border border-slate-900 rounded-xl bg-slate-900/10 overflow-hidden">
+            <div class="p-4 bg-slate-900/40 flex items-center justify-between cursor-pointer" onclick="toggleRoutineAccordion(5)">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-xs font-mono font-bold flex items-center justify-center">D5</span>
+                <div>
+                  <h4 class="font-mono text-sm font-black text-slate-200">Full Body</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5" id="exercise-count-5">0 Exercises</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform" id="arrow-routine-5"></i>
+            </div>
+            <div id="routine-list-5" class="p-4 space-y-2 hidden border-t border-slate-900 bg-slate-950/40">
+              <!-- Exercises appended here -->
+            </div>
+          </div>
+
+          <!-- Day 6 is Rest -->
+          <div class="border border-slate-900 rounded-xl bg-slate-900/10 p-4 flex items-center justify-between opacity-60">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20 text-xs font-mono font-bold flex items-center justify-center">D6</span>
+              <div>
+                <h4 class="font-mono text-sm font-black text-slate-200">Rest / Recovery</h4>
+                <p class="text-[10px] text-slate-400 mt-0.5">Focus on nutrition, deep sleep and active mobility.</p>
+              </div>
+            </div>
+            <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 font-bold px-2.5 py-1 rounded">No Gym Required</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACTIVE TRACKING SESSION VIEW -->
+    <section id="tab-view-active-workout" class="tab-pane hidden flex flex-col gap-6">
+      <!-- Back button and metadata header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card rounded-2xl p-4 md:p-6 shadow-xl">
+        <div class="flex items-center gap-3.5">
+          <button onclick="confirmCancelActiveWorkout()" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-white transition-all border border-slate-800">
             <i class="fa-solid fa-arrow-left"></i>
           </button>
           <div>
-            <span class="px-2 py-0.5 text-[10px] bg-red-950 text-red-400 border border-red-800 rounded font-bold uppercase tracking-widest font-mono animate-pulse-fast">ACTIVE SESSION</span>
-            <h2 id="active-workout-name" class="text-xl font-mono font-black text-slate-200">Torso A</h2>
+            <span class="px-2 py-0.5 text-[9px] bg-red-950 text-red-400 border border-red-800/60 rounded font-black uppercase tracking-widest font-mono animate-pulse">LIVE TRACKING</span>
+            <h2 id="active-session-title" class="text-xl font-mono font-black text-slate-200 mt-0.5">Torso A</h2>
           </div>
         </div>
         
-        <!-- Timer Widget & Finish Session btn -->
-        <div class="flex items-center gap-4 self-end md:self-auto">
+        <!-- Live Tracking Counters -->
+        <div class="flex items-center gap-5 self-end sm:self-auto">
           <div class="text-right">
-            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Session Time</p>
-            <span id="active-session-timer" class="font-mono text-lg font-black text-amber-400">00:00:00</span>
+            <p class="text-[9px] text-slate-500 font-extrabold uppercase tracking-widest">Training Duration</p>
+            <span id="active-stopwatch-label" class="font-mono text-lg font-black text-amber-500">00:00:00</span>
           </div>
-          <button onclick="finishWorkout()" class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold rounded-lg uppercase tracking-wider text-sm transition shadow-lg shadow-emerald-950/50">
+          <button onclick="triggerFinishWorkoutSequence()" class="px-5 py-3 bg-gradient-to-r from-brand-500 to-emerald-600 hover:from-brand-600 hover:to-emerald-700 text-slate-950 font-black rounded-xl uppercase tracking-wider text-xs transition shadow-lg shadow-emerald-950/20">
             <i class="fa-solid fa-flag-checkered mr-1.5"></i> Finish Workout
           </button>
         </div>
       </div>
 
-      <!-- Progressive Overload Rule Indicator / Encouragement -->
-      <div class="bg-gradient-to-r from-red-950/80 via-amber-950/60 to-slate-900 border border-red-900/40 rounded-xl p-4 flex items-center gap-4">
-        <div class="w-12 h-12 bg-red-950 border border-red-700 rounded-xl flex items-center justify-center text-red-400 flex-shrink-0 animate-pulse">
-          <i class="fa-solid fa-skull-crossbones text-2xl"></i>
+      <!-- Progressive Overload Golden Rule Callout -->
+      <div class="bg-gradient-to-r from-slate-950 to-slate-900 border border-brand-500/10 rounded-2xl p-5 flex items-center gap-4 relative overflow-hidden">
+        <div class="absolute -right-12 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
+        <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center text-brand-500 flex-shrink-0">
+          <i class="fa-solid fa-crown text-xl"></i>
         </div>
         <div>
-          <h4 class="font-mono font-bold text-sm text-red-400 uppercase tracking-wider">The Beast Rule</h4>
-          <p class="text-xs text-slate-300 mt-0.5">
-            Do not leave the gym unless you have either added <span class="text-amber-400 font-bold">at least 1 rep</span> or <span class="text-amber-400 font-bold">increased the weight</span> compared to last time. Beat the ghost of your past self!
+          <h4 class="font-mono font-bold text-xs text-brand-500 uppercase tracking-widest">THE LOG BOOK GOLDEN RULE</h4>
+          <p class="text-slate-400 text-xs mt-1 leading-relaxed">
+            In order to trigger muscular growth, you must either add <span class="text-brand-500 font-bold font-mono">at least 1 rep</span> or <span class="text-brand-500 font-bold font-mono">increase the weight</span> compared to your last performance. Beat your ghost self.
           </p>
         </div>
       </div>
 
-      <!-- Exercises List dynamically generated -->
-      <div id="active-exercises-container" class="space-y-6">
-        <!-- Rendered dynamically -->
+      <!-- Active Exercises Dynamic Card Stack -->
+      <div id="active-exercises-stack" class="space-y-6">
+        <!-- Generated dynamically -->
       </div>
 
-      <!-- Finish Action (Duplicate for ease of access) -->
-      <div class="flex justify-end p-4 bg-slate-900 border border-slate-800 rounded-xl mt-4">
-        <button onclick="finishWorkout()" class="px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-base font-black rounded-xl uppercase tracking-wider transition hover:scale-102 active:scale-98 shadow-xl shadow-emerald-950/40 w-full md:w-auto">
-          <i class="fa-solid fa-flag-checkered mr-2 text-lg"></i> Complete Workout & Save Progress
+      <!-- Large Call to Action Finish Section -->
+      <div class="glass-card rounded-2xl p-6 text-center flex flex-col gap-3">
+        <h3 class="font-mono text-sm font-black text-slate-400 uppercase tracking-widest">ALREADY CONQUERED ALL SETS?</h3>
+        <button onclick="triggerFinishWorkoutSequence()" class="w-full py-4 bg-gradient-to-r from-brand-500 to-emerald-600 text-slate-950 text-base font-black rounded-xl uppercase tracking-widest transition hover:scale-[1.01] active:scale-[0.99] shadow-xl shadow-brand-500/10">
+          <i class="fa-solid fa-flag-checkered mr-2 text-lg"></i> COMPLETE WORKOUT & LOG RESULTS
         </button>
       </div>
     </section>
 
-    <!-- Sticky Rest Timer Panel (Overlay at bottom) -->
-    <div id="rest-timer-panel" class="hidden fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-slate-800 shadow-2xl rounded-2xl p-4 w-[92%] max-w-md flex items-center justify-between gap-4 backdrop-blur-md">
-      <div class="flex items-center gap-3">
-        <!-- Circular dynamic visual tracker using SVG stroke -->
-        <div class="relative w-12 h-12 flex-shrink-0">
-          <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-            <path class="text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            <path id="rest-timer-progress" class="text-emerald-500 transition-all duration-1000" stroke-dasharray="100, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-          </svg>
-          <div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-[11px] text-slate-300" id="rest-timer-countdown">90s</div>
-        </div>
-        <div>
-          <p class="text-xs font-extrabold text-emerald-400 uppercase tracking-widest font-mono">REST INTERVAL ACTIVE</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Hydrate, recover, visualize your next record set.</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="adjustRestTimer(-15)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition">
-          -15s
-        </button>
-        <button onclick="adjustRestTimer(15)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition">
-          +15s
-        </button>
-        <button onclick="cancelRestTimer()" class="p-1.5 bg-red-950/60 border border-red-800 text-red-400 hover:bg-red-900/60 rounded-lg text-xs transition">
-          <i class="fa-solid fa-xmark px-1"></i>
-        </button>
-      </div>
-    </div>
   </main>
 
-  <!-- Alert Modal (replaces native alert) -->
-  <div id="alert-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-slate-800 max-w-sm w-full rounded-2xl p-6 flex flex-col items-center text-center gap-4 shadow-2xl">
-      <div id="alert-icon" class="w-14 h-14 bg-amber-950 border border-amber-600 rounded-2xl flex items-center justify-center text-amber-400 text-2xl">
-        <i class="fa-solid fa-circle-exclamation"></i>
+  <!-- Floating Rest Timer Controller -->
+  <div id="rest-timer-widget" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-950/95 border border-slate-900 shadow-2xl rounded-2xl p-4 w-[92%] max-w-sm flex items-center justify-between gap-4 backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <!-- Circular Progress Ring SVG -->
+      <div class="relative w-11 h-11 flex-shrink-0">
+        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+          <path class="text-slate-900" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <path id="rest-ring-progress" class="text-brand-500 transition-all duration-1000" stroke-dasharray="100, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-[10px] text-slate-300" id="rest-countdown-text">90s</div>
       </div>
       <div>
-        <h3 id="alert-title" class="font-bold text-lg text-slate-100 font-mono uppercase tracking-wide">Are you sure?</h3>
-        <p id="alert-body" class="text-slate-400 text-xs mt-2 leading-relaxed">This action cannot be undone.</p>
+        <p class="text-[10px] font-black text-brand-500 uppercase tracking-widest font-mono">RECOVERY IN PROGRESS</p>
+        <p class="text-[9px] text-slate-500 mt-0.5 font-bold">Prepare for your next overload set.</p>
       </div>
-      <div class="flex gap-2 w-full mt-2">
-        <button id="alert-btn-cancel" onclick="closeAlertModal(false)" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition">
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="changeRestTimer(-15)" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-lg text-xs font-bold transition-all">-15s</button>
+      <button onclick="changeRestTimer(15)" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-lg text-xs font-bold transition-all">+15s</button>
+      <button onclick="dismissRestTimer()" class="p-1.5 bg-slate-900 hover:bg-slate-850 text-slate-400 border border-slate-800 rounded-lg text-xs transition-all">
+        <i class="fa-solid fa-xmark px-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dialog / Alert Modal -->
+  <div id="dialog-overlay" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-950 border border-slate-900 max-w-sm w-full rounded-2xl p-6 flex flex-col items-center text-center gap-4 shadow-2xl relative">
+      <div id="dialog-icon-wrapper" class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation text-amber-500" id="dialog-icon"></i>
+      </div>
+      <div>
+        <h3 id="dialog-title" class="font-bold text-base text-slate-100 font-mono uppercase tracking-wide">Confirm Action</h3>
+        <p id="dialog-body" class="text-slate-400 text-xs mt-2 leading-relaxed">Details of action.</p>
+      </div>
+      <div class="flex gap-2.5 w-full mt-2">
+        <button id="dialog-cancel-btn" onclick="executeDialogCallback(false)" class="flex-1 py-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 rounded-xl text-xs font-bold transition-all">
           Cancel
         </button>
-        <button id="alert-btn-confirm" onclick="closeAlertModal(true)" class="flex-1 py-2.5 bg-gradient-to-r from-red-600 to-orange-600 text-slate-100 rounded-lg text-xs font-bold transition">
+        <button id="dialog-confirm-btn" onclick="executeDialogCallback(true)" class="flex-1 py-2.5 bg-brand-500 hover:bg-brand-600 text-slate-950 rounded-xl text-xs font-bold transition-all">
           Confirm
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Beast Celebration Overload Popups -->
-  <div id="celebration-overlay" class="hidden fixed inset-0 bg-emerald-950/40 backdrop-blur-xs flex items-center justify-center z-50 pointer-events-none transition-opacity duration-300">
-    <div class="text-center transform scale-90 animate-bounce-soft flex flex-col items-center">
-      <div class="w-24 h-24 bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 rounded-full flex items-center justify-center shadow-2xl border-4 border-slate-950">
-        <i class="fa-solid fa-crown text-4xl text-slate-950"></i>
+  <!-- Add Exercise Modal -->
+  <div id="exercise-form-overlay" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-950 border border-slate-900 max-w-md w-full rounded-2xl p-6 flex flex-col gap-4 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-slate-900 pb-3">
+        <h3 class="font-bold text-base text-slate-100 font-mono uppercase tracking-wide">Add Custom Exercise</h3>
+        <button onclick="closeAddExerciseModal()" class="text-slate-500 hover:text-white transition-all">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
       </div>
-      <h2 class="font-mono text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-emerald-400 uppercase tracking-widest mt-4 text-glow-orange">LOG BOOK DESTROYED</h2>
-      <p class="text-slate-100 text-sm font-bold uppercase tracking-widest mt-1 opacity-90" id="celebration-detail-text">PROGRESSIVE OVERLOAD CONFIRMED! 🔥</p>
+
+      <!-- Modal Inputs -->
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-1.5">Workout Schedule Target</label>
+          <select id="form-exercise-day" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2.5 text-xs font-bold focus:outline-none focus:border-brand-500">
+            <option value="1">Day 1: Torso A</option>
+            <option value="2">Day 2: Limbs B</option>
+            <option value="4">Day 4: Torso B</option>
+            <option value="5">Day 5: Full Body</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-1.5">Exercise Name</label>
+          <input type="text" id="form-exercise-name" placeholder="e.g., Incline Barbell Press" class="w-full bg-slate-900 border border-slate-800 text-slate-200 rounded-lg p-2.5 text-xs font-bold focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-1.5">Sets</label>
+            <input type="number" id="form-exercise-sets" value="2" min="1" max="5" class="w-full bg-slate-900 border border-slate-800 text-slate-250 text-center rounded-lg p-2.5 text-xs font-bold focus:outline-none focus:border-brand-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-1.5">Min Reps</label>
+            <input type="number" id="form-exercise-min-reps" value="6" min="1" class="w-full bg-slate-900 border border-slate-800 text-slate-250 text-center rounded-lg p-2.5 text-xs font-bold focus:outline-none focus:border-brand-500 font-mono">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-1.5">Max Reps</label>
+            <input type="number" id="form-exercise-max-reps" value="8" min="1" class="w-full bg-slate-900 border border-slate-800 text-slate-250 text-center rounded-lg p-2.5 text-xs font-bold focus:outline-none focus:border-brand-500 font-mono">
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 w-full mt-4 border-t border-slate-900 pt-4">
+        <button onclick="closeAddExerciseModal()" class="flex-1 py-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 rounded-xl text-xs font-bold transition-all">
+          Cancel
+        </button>
+        <button onclick="saveCustomExerciseFromModal()" class="flex-1 py-2.5 bg-brand-500 hover:bg-brand-600 text-slate-950 rounded-xl text-xs font-bold transition-all">
+          Add to Routine
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Bottom Mobile Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900 border-t border-slate-800 md:hidden flex justify-around py-2">
-    <button onclick="showSection('dashboard')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400 transition" id="nav-btn-dashboard">
-      <i class="fa-solid fa-house-chimney text-base"></i>
-      <span class="text-[9px] font-bold uppercase tracking-wider">Home</span>
+  <!-- Overload PR Overlay Toast Screen -->
+  <div id="pr-shoutout-overlay" class="hidden fixed inset-0 bg-emerald-950/20 backdrop-blur-xs flex items-center justify-center z-50 pointer-events-none transition-opacity duration-300">
+    <div class="text-center transform scale-95 flex flex-col items-center">
+      <div class="w-20 h-20 bg-gradient-to-br from-brand-500 to-emerald-600 rounded-full flex items-center justify-center shadow-2xl border-2 border-slate-950">
+        <i class="fa-solid fa-fire text-3xl text-slate-950"></i>
+      </div>
+      <h2 class="font-mono text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 uppercase tracking-widest mt-4">LOG BOOK SHATTERED</h2>
+      <p class="text-slate-100 text-xs font-black uppercase tracking-wider mt-1 opacity-90" id="pr-detail-tag">PROGRESSIVE OVERLOAD CONFIRMED! 🔥</p>
+    </div>
+  </div>
+
+  <!-- Bottom Mobile Nav Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/90 border-t border-slate-900/60 md:hidden flex justify-around py-3 backdrop-blur-md">
+    <button onclick="showSection('home')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-brand-500 transition-all" id="nav-tab-home">
+      <i class="fa-solid fa-home text-base"></i>
+      <span class="text-[9px] font-extrabold uppercase tracking-widest">Home</span>
     </button>
-    <button onclick="startCurrentWorkout()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400 transition" id="nav-btn-workout">
+    <button onclick="startRollingWorkout()" class="flex flex-col items-center gap-1 text-slate-500 hover:text-brand-500 transition-all" id="nav-tab-workout">
       <i class="fa-solid fa-dumbbell text-base"></i>
-      <span class="text-[9px] font-bold uppercase tracking-wider">Workout</span>
+      <span class="text-[9px] font-extrabold uppercase tracking-widest">Workout</span>
     </button>
-    <button onclick="scrollHistoryToView()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400 transition" id="nav-btn-history">
-      <i class="fa-solid fa-clock-rotate-left text-base"></i>
-      <span class="text-[9px] font-bold uppercase tracking-wider">History</span>
+    <button onclick="showSection('routines')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-brand-500 transition-all" id="nav-tab-routines">
+      <i class="fa-solid fa-folder text-base"></i>
+      <span class="text-[9px] font-extrabold uppercase tracking-widest">Routines</span>
     </button>
   </nav>
 
-  <!-- Firebase Modules configuration -->
+  <!-- Desktop Sidebar Navigation for large devices -->
+  <div class="hidden md:flex fixed top-20 left-4 bottom-4 w-52 glass-card rounded-2xl p-4 flex-col gap-3 justify-start">
+    <button onclick="showSection('home')" id="desktop-nav-home" class="flex items-center gap-3.5 px-4 py-3 bg-slate-900 text-brand-500 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all border border-transparent">
+      <i class="fa-solid fa-home text-sm"></i>
+      Dashboard
+    </button>
+    <button onclick="startRollingWorkout()" id="desktop-nav-workout" class="flex items-center gap-3.5 px-4 py-3 text-slate-400 hover:text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all border border-transparent">
+      <i class="fa-solid fa-dumbbell text-sm"></i>
+      Workout
+    </button>
+    <button onclick="showSection('routines')" id="desktop-nav-routines" class="flex items-center gap-3.5 px-4 py-3 text-slate-400 hover:text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all border border-transparent">
+      <i class="fa-solid fa-folder text-sm"></i>
+      Routines
+    </button>
+  </div>
+
+  <style>
+    /* Styling for layout adjustments on desktop viewports */
+    @media (min-width: 768px) {
+      main {
+        padding-left: 15rem; /* Shifting content to avoid overlapping the desktop sidebar navbar */
+      }
+    }
+  </style>
+
+  <!-- Firebase module integration -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, query, onSnapshot, addDoc, updateDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ----------------------------------------------------
-    // APP STATE CONFIG & IN-MEMORY FALLBACK
-    // ----------------------------------------------------
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ironlog-overload-app';
+    // App ID Configuration
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ironlog-v2-hypertrophy';
     const hasConfig = typeof __firebase_config !== 'undefined';
     const firebaseConfig = hasConfig ? JSON.parse(__firebase_config) : { apiKey: "mock-key", authDomain: "mock-domain", projectId: "mock-project" };
     
@@ -445,136 +592,97 @@
     let currentUser = null;
     let currentAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
-    // Local State (for offline-first feel and instant response)
+    // ----------------------------------------------------
+    // IN-MEMORY BASE DEFAULT STATE (Dynamic Routines mapped to rolling schedule)
+    // ----------------------------------------------------
     let state = {
       profile: {
-        currentCycleDay: 1, // 1 to 6
+        currentCycleDay: 1, // Day 1 to Day 6
         streak: 0,
         lastCompletedDate: null,
-        overloadLevel: "Beast Initiate",
+        overloadRank: "Beast Initiate",
         completedRests: 0
       },
-      history: [] // Workout Session records
+      routines: {
+        1: [
+          { name: "Shoulder + Incline DB Press", sets: 2, minReps: 6, maxReps: 8 },
+          { name: "Weighted Neutral Pull-Up", sets: 2, minReps: 6, maxReps: 8 },
+          { name: "Incline Chest Fly", sets: 2, minReps: 10, maxReps: 15 },
+          { name: "Weighted Pull (Row)", sets: 2, minReps: 8, maxReps: 10 },
+          { name: "Lying Row", sets: 2, minReps: 8, maxReps: 10 },
+          { name: "Lateral Raise", sets: 2, minReps: 12, maxReps: 15 },
+          { name: "Rear Delt Raise", sets: 2, minReps: 12, maxReps: 15 }
+        ],
+        2: [
+          { name: "Weighted Dips", sets: 2, minReps: 6, maxReps: 8 },
+          { name: "Incline DB Curl", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Skull Crushers", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Nordic Curl", sets: 2, minReps: 6, maxReps: 10 },
+          { name: "Bulgarian Split Squat", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Romanian Deadlift", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Standing Calf Raise", sets: 2, minReps: 12, maxReps: 20 }
+        ],
+        3: [], // Rest day
+        4: [
+          { name: "Weighted Neutral Pull-Up", sets: 2, minReps: 6, maxReps: 8 },
+          { name: "Shoulder + Incline DB Press", sets: 2, minReps: 6, maxReps: 8 },
+          { name: "Lying Row", sets: 2, minReps: 8, maxReps: 10 },
+          { name: "Incline Chest Fly", sets: 2, minReps: 10, maxReps: 15 },
+          { name: "Upper Lying Row", sets: 2, minReps: 10, maxReps: 12 },
+          { name: "Lateral Raise", sets: 2, minReps: 12, maxReps: 15 },
+          { name: "Rear Delt Raise", sets: 2, minReps: 12, maxReps: 15 }
+        ],
+        5: [
+          { name: "Weighted Dips", sets: 2, minReps: 6, maxReps: 8 },
+          { name: "Preacher Curl", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Skull Crushers", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Hammer Curl", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Nordic Curl", sets: 2, minReps: 6, maxReps: 10 },
+          { name: "Bulgarian Split Squat", sets: 2, minReps: 8, maxReps: 12 },
+          { name: "Standing Calf Raise", sets: 2, minReps: 12, maxReps: 20 }
+        ],
+        6: [] // Rest day
+      },
+      history: [] // Chronological logs list
     };
 
-    // Global Exercise database structure
-    const EXERCISE_ROUTINES = {
-      1: {
-        id: "torso_a",
-        name: "Torso A (Monday Schedule)",
-        exercises: [
-          { name: "Shoulder + Incline DB Press", setsRange: "2 × 6–8", minReps: 6, maxReps: 8 },
-          { name: "Weighted Neutral Pull-Up", setsRange: "2 × 6–8", minReps: 6, maxReps: 8 },
-          { name: "Incline Chest Fly", setsRange: "2 × 10–15", minReps: 10, maxReps: 15 },
-          { name: "Weighted Pull (Row)", setsRange: "2 × 8–10", minReps: 8, maxReps: 10 },
-          { name: "Lying Row", setsRange: "2 × 8–10", minReps: 8, maxReps: 10 },
-          { name: "Lateral Raise", setsRange: "2 × 12–15", minReps: 12, maxReps: 15 },
-          { name: "Rear Delt Raise", setsRange: "2 × 12–15", minReps: 12, maxReps: 15 }
-        ]
-      },
-      2: {
-        id: "limbs_b",
-        name: "Limbs B (Tuesday Schedule)",
-        exercises: [
-          { name: "Weighted Dips", setsRange: "2 × 6–8", minReps: 6, maxReps: 8 },
-          { name: "Incline DB Curl", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Skull Crushers", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Nordic Curl", setsRange: "2 × 6–10", minReps: 6, maxReps: 10 },
-          { name: "Bulgarian Split Squat", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Romanian Deadlift", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Standing Calf Raise", setsRange: "2 × 12–20", minReps: 12, maxReps: 20 }
-        ]
-      },
-      3: { id: "rest_1", name: "Rest Day Routine", isRest: true },
-      4: {
-        id: "torso_b",
-        name: "Torso B (Thursday Schedule)",
-        exercises: [
-          { name: "Weighted Neutral Pull-Up", setsRange: "2 × 6–8", minReps: 6, maxReps: 8 },
-          { name: "Shoulder + Incline DB Press", setsRange: "2 × 6–8", minReps: 6, maxReps: 8 },
-          { name: "Lying Row", setsRange: "2 × 8–10", minReps: 8, maxReps: 10 },
-          { name: "Incline Chest Fly", setsRange: "2 × 10–15", minReps: 10, maxReps: 15 },
-          { name: "Upper Lying Row", setsRange: "2 × 10–12", minReps: 10, maxReps: 12 },
-          { name: "Lateral Raise", setsRange: "2 × 12–15", minReps: 12, maxReps: 15 },
-          { name: "Rear Delt Raise", setsRange: "2 × 12–15", minReps: 12, maxReps: 15 }
-        ]
-      },
-      5: {
-        id: "full_body",
-        name: "Full Body (Friday Schedule)",
-        exercises: [
-          { name: "Weighted Dips", setsRange: "2 × 6–8", minReps: 6, maxReps: 8 },
-          { name: "Preacher Curl", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Skull Crushers", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Hammer Curl", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Nordic Curl", setsRange: "2 × 6–10", minReps: 6, maxReps: 10 },
-          { name: "Bulgarian Split Squat", setsRange: "2 × 8–12", minReps: 8, maxReps: 12 },
-          { name: "Standing Calf Raise", setsRange: "2 × 12–20", minReps: 12, maxReps: 20 }
-        ]
-      },
-      6: { id: "rest_2", name: "Rest Day Routine", isRest: true }
+    // Human-readable titles mapped to indices
+    const DAY_NAMES = {
+      1: "Torso A",
+      2: "Limbs B",
+      3: "Rest Day",
+      4: "Torso B",
+      5: "Full Body",
+      6: "Rest Day"
     };
 
-    // Audio Synthesizer Engine (creates clean arcades/beeps when records are broken)
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    
-    function playBeep(frequency, duration, type = "sine") {
-      try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.frequency.value = frequency;
-        osc.type = type;
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        console.warn("Audio Context blocked or not active yet:", e);
-      }
+    function loadFromLocalFallback() {
+      const p = localStorage.getItem('ironlog_profile_v2');
+      const r = localStorage.getItem('ironlog_routines_v2');
+      const h = localStorage.getItem('ironlog_history_v2');
+      if (p) state.profile = JSON.parse(p);
+      if (r) state.routines = JSON.parse(r);
+      if (h) state.history = JSON.parse(h);
     }
 
-    // Triumph Tune
-    function playTriumphSound() {
-      playBeep(440, 0.15, "square");
-      setTimeout(() => playBeep(554, 0.15, "square"), 120);
-      setTimeout(() => playBeep(659, 0.15, "square"), 240);
-      setTimeout(() => playBeep(880, 0.4, "sine"), 360);
-    }
-
-    // Complete / Success sound
-    function playSuccessSound() {
-      playBeep(330, 0.2, "sine");
-      setTimeout(() => playBeep(440, 0.2, "sine"), 150);
-      setTimeout(() => playBeep(554, 0.3, "sine"), 300);
+    function saveToLocalFallback() {
+      localStorage.setItem('ironlog_profile_v2', JSON.stringify(state.profile));
+      localStorage.setItem('ironlog_routines_v2', JSON.stringify(state.routines));
+      localStorage.setItem('ironlog_history_v2', JSON.stringify(state.history));
     }
 
     // ----------------------------------------------------
-    // ----------------------------------------------------
-    function loadFromLocalStorage() {
-      const cachedProfile = localStorage.getItem('ironlog_profile');
-      const cachedHistory = localStorage.getItem('ironlog_history');
-      if (cachedProfile) state.profile = JSON.parse(cachedProfile);
-      if (cachedHistory) state.history = JSON.parse(cachedHistory);
-    }
-
-    function saveToLocalStorage() {
-      localStorage.setItem('ironlog_profile', JSON.stringify(state.profile));
-      localStorage.setItem('ironlog_history', JSON.stringify(state.history));
-    }
-
-    // ----------------------------------------------------
+    // FIRESTORE SYNC & AUTH LAYER (Rules 1, 2, 3 Compliant)
     // ----------------------------------------------------
     async function initializeFirebase() {
       const syncDot = document.getElementById('sync-dot');
       const syncText = document.getElementById('sync-text');
 
       if (!hasConfig) {
-        syncDot.className = "w-2 h-2 rounded-full bg-orange-500 animate-pulse";
-        syncText.innerText = "Offline Cache Only";
-        loadFromLocalStorage();
-        updateUI();
+        syncDot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
+        syncText.innerText = "LOCAL SAFE";
+        loadFromLocalFallback();
+        updateCoreUI();
         return;
       }
 
@@ -583,7 +691,7 @@
         db = getFirestore(app);
         auth = getAuth(app);
 
-        // Authenticate - PRIORITY 1: Custom Token, PRIORITY 2: Anonymous fallback
+        // Auth Before Queries (RULE 3)
         if (currentAuthToken) {
           await signInWithCustomToken(auth, currentAuthToken);
         } else {
@@ -593,751 +701,901 @@
         onAuthStateChanged(auth, async (user) => {
           if (user) {
             currentUser = user;
-            syncDot.className = "w-2 h-2 rounded-full bg-emerald-500";
-            syncText.innerText = "Cloud Synced";
+            syncDot.className = "w-2 h-2 rounded-full bg-brand-500";
+            syncText.innerText = "CLOUD ACTIVE";
             
-            // Sync Profile & History Collections
-            await syncWithFirestore();
+            // Initial read of synchronized tables
+            await syncAllWithCloud();
           } else {
-            syncDot.className = "w-2 h-2 rounded-full bg-red-500";
-            syncText.innerText = "Sync Failed";
+            syncDot.className = "w-2 h-2 rounded-full bg-brand-danger";
+            syncText.innerText = "OFFLINE";
           }
         });
 
       } catch (err) {
-        console.error("Firebase startup failed:", err);
-        syncDot.className = "w-2 h-2 rounded-full bg-orange-500";
-        syncText.innerText = "Local Safe Mode";
-        loadFromLocalStorage();
-        updateUI();
+        console.warn("Firebase config is present but unable to boot. Safe local fallback triggered.", err);
+        syncDot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
+        syncText.innerText = "LOCAL SAFE";
+        loadFromLocalFallback();
+        updateCoreUI();
       }
     }
 
-    // Pull from cloud Firestore (Rule 1: Path structure `/artifacts/{appId}/users/{userId}/{collection}`)
-    async function syncWithFirestore() {
+    async function syncAllWithCloud() {
       if (!currentUser || !db) return;
-      
       const userId = currentUser.uid;
+
+      // RULE 1: STRICT PATH: `/artifacts/{appId}/users/{userId}/profile/userdata`
       const profileDocRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'userdata');
-      
+
       try {
-        // 1. Get Profile
-        const profileSnap = await getDoc(profileDocRef);
-        if (profileSnap.exists()) {
-          state.profile = profileSnap.data();
+        const snap = await getDoc(profileDocRef);
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          state.profile = cloudData.profile || state.profile;
+          state.routines = cloudData.routines || state.routines;
         } else {
-          // Push initial local state to server
-          await setDoc(profileDocRef, state.profile);
+          // Push local state baseline to cloud
+          await setDoc(profileDocRef, {
+            profile: state.profile,
+            routines: state.routines
+          });
         }
 
-        // 2. Fetch history (RULE 2: Use basic collection query - sort in JS memory)
+        // Get History Collection (RULE 2: Use simple query to avoid custom indexing)
         const historyColRef = collection(db, 'artifacts', appId, 'users', userId, 'history');
         const historySnap = await getDocs(historyColRef);
-        const fetchedHistory = [];
+        const fetchedLogs = [];
         historySnap.forEach((doc) => {
-          fetchedHistory.push({ id: doc.id, ...doc.data() });
+          fetchedLogs.push({ id: doc.id, ...doc.data() });
         });
 
-        // Sort in memory to conform with RULE 2 (no complex query orderBy)
-        fetchedHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
-        state.history = fetchedHistory;
+        // Client-side sort in memory (RULE 2)
+        fetchedLogs.sort((a, b) => new Date(b.date) - new Date(a.date));
+        state.history = fetchedLogs;
 
-        saveToLocalStorage();
-        updateUI();
+        saveToLocalFallback();
+        updateCoreUI();
 
       } catch (err) {
-        console.error("Failed to sync data with cloud:", err);
+        console.error("Cloud synchronizer process error:", err);
       }
     }
 
-    async function pushHistoryToCloud(newSession) {
+    async function pushProfileToCloud() {
+      if (!currentUser || !db) return;
+      const userId = currentUser.uid;
+      const profileDocRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'userdata');
+      try {
+        await setDoc(profileDocRef, {
+          profile: state.profile,
+          routines: state.routines
+        });
+      } catch (err) {
+        console.warn("Cloud write failed. Offline backup maintained.", err);
+      }
+    }
+
+    async function appendHistoryToCloud(newSession) {
       if (!currentUser || !db) return;
       const userId = currentUser.uid;
       try {
         const historyColRef = collection(db, 'artifacts', appId, 'users', userId, 'history');
         await addDoc(historyColRef, newSession);
         
-        // Save current profile configuration too
-        const profileDocRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'userdata');
-        await setDoc(profileDocRef, state.profile);
+        // Also sync profile metrics (streak & overload progress counters)
+        await pushProfileToCloud();
       } catch (err) {
-        console.error("Error backing up to cloud:", err);
+        console.error("Cloud historical append error:", err);
       }
     }
 
-    async function pushFullStateToCloud() {
-      if (!currentUser || !db) return;
-      const userId = currentUser.uid;
+    // ----------------------------------------------------
+    // AUDIO ENGINE FOR GYM MOTIVATION
+    // ----------------------------------------------------
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    function triggerFeedbackSound(freq, duration, type = "sine") {
       try {
-        const profileDocRef = doc(db, 'artifacts', appId, 'users', userId, 'profile', 'userdata');
-        await setDoc(profileDocRef, state.profile);
-      } catch (err) {
-        console.error("Error setting profile cloud:", err);
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = freq;
+        osc.type = type;
+        gain.gain.setValueAtTime(0.06, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+        osc.start();
+        osc.stop(audioContext.currentTime + duration);
+      } catch (e) {
+        // Sound blocked on context suspension
       }
     }
 
+    function playPRBeep() {
+      triggerFeedbackSound(440, 0.1, "square");
+      setTimeout(() => triggerFeedbackSound(554, 0.1, "square"), 100);
+      setTimeout(() => triggerFeedbackSound(659, 0.1, "square"), 200);
+      setTimeout(() => triggerFeedbackSound(880, 0.35, "sine"), 300);
+    }
+
+    function playRestEndBeep() {
+      triggerFeedbackSound(392, 0.15, "triangle");
+      setTimeout(() => triggerFeedbackSound(392, 0.15, "triangle"), 200);
+      setTimeout(() => triggerFeedbackSound(523, 0.4, "sine"), 400);
+    }
+
     // ----------------------------------------------------
+    // ACCORDION AND NAVIGATION ROUTINES
     // ----------------------------------------------------
-    window.setCycleDay = async function(dayNum) {
-      state.profile.currentCycleDay = parseInt(dayNum);
-      saveToLocalStorage();
-      await pushFullStateToCloud();
-      updateUI();
+    window.toggleRoutineAccordion = function(dayIndex) {
+      const container = document.getElementById(`routine-list-${dayIndex}`);
+      const arrow = document.getElementById(`arrow-routine-${dayIndex}`);
+      
+      const isHidden = container.classList.contains('hidden');
+      
+      // Close all first to keep UI incredibly clean
+      [1, 2, 4, 5].forEach(idx => {
+        const c = document.getElementById(`routine-list-${idx}`);
+        const a = document.getElementById(`arrow-routine-${idx}`);
+        if (c && a) {
+          c.classList.add('hidden');
+          a.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      if (isHidden) {
+        container.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      }
     };
 
-    window.completeRestDayDirectly = async function(dayNum) {
-      // Prompt replacement modal
-      openCustomAlert(
-        "Complete Rest Day?", 
-        `You are marked as Resting for Day ${dayNum}. Hit confirm to log your recovery and advance to the next day in your cycle.`,
-        "Check In Rest",
-        async (confirmed) => {
-          if (confirmed) {
-            state.profile.streak += 1;
-            state.profile.completedRests += 1;
-            // Roll forward cycle day
-            let nextDay = state.profile.currentCycleDay + 1;
-            if (nextDay > 6) nextDay = 1;
-            state.profile.currentCycleDay = nextDay;
-            
-            saveToLocalStorage();
-            await pushFullStateToCloud();
-            playSuccessSound();
-            showTriggerCelebration("RECOVERY COMPLETED! 🔋", "Muscles recover during rest. Ready for next session!");
-            updateUI();
+    window.showSection = function(section) {
+      // Toggle Tab Views
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-view-${section === 'home' ? 'home' : section === 'routines' ? 'routines' : 'active-workout'}`).classList.remove('hidden');
+
+      // Sync Bottom Navigation Visual cues (Mobile)
+      document.querySelectorAll('nav button').forEach(b => b.className = "flex flex-col items-center gap-1 text-slate-500 hover:text-brand-500 transition-all");
+      const activeBtn = document.getElementById(`nav-tab-${section}`);
+      if (activeBtn) activeBtn.className = "flex flex-col items-center gap-1 text-brand-500 transition-all font-bold";
+
+      // Sync Desktop nav cues
+      const desktopTabs = ['home', 'workout', 'routines'];
+      desktopTabs.forEach(t => {
+        const el = document.getElementById(`desktop-nav-${t}`);
+        if (el) {
+          if ((t === 'workout' && section === 'active-workout') || t === section) {
+            el.className = "flex items-center gap-3.5 px-4 py-3 bg-slate-900 text-brand-500 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all border border-slate-800/80";
+          } else {
+            el.className = "flex items-center gap-3.5 px-4 py-3 text-slate-400 hover:text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all border border-transparent";
           }
         }
-      );
+      });
     };
 
     // ----------------------------------------------------
+    // BEAST ENGINE: PROGRESSIVE OVERLOAD FORMULATION
     // ----------------------------------------------------
-    // Look up previous log of the given exercise, to set targets for each set.
-    function findPreviousExerciseStats(exerciseName) {
-      // Find the absolute latest session in the history that has logged data for this exercise
+    function getLastStatsForExercise(exerciseName) {
       for (let session of state.history) {
-        const log = session.exercises.find(e => e.name === exerciseName);
-        if (log && log.sets && log.sets.length > 0) {
-          return log;
+        const matched = session.exercises.find(e => e.name.toLowerCase().trim() === exerciseName.toLowerCase().trim());
+        if (matched && matched.sets && matched.sets.length > 0) {
+          return matched;
         }
       }
       return null;
     }
 
-    function calculateTargetForSet(exerciseMeta, prevSet, setIndex) {
+    function calculateTargetSetKPI(exerciseConfig, prevSet) {
       if (!prevSet) {
-        // Fallback target using min limits
+        // Fallback standard targets
         return {
-          weight: 45, // default bar weight / starting point
-          reps: exerciseMeta.minReps,
+          weight: 45, 
+          reps: exerciseConfig.minReps || 6,
           isLevelUp: false,
-          label: "First lift recorded target"
+          note: "Establish your workout baseline"
         };
       }
 
       const prevWeight = Number(prevSet.weight);
       const prevReps = Number(prevSet.reps);
-      const maxReps = exerciseMeta.maxReps;
-      const minReps = exerciseMeta.minReps;
+      const maxRange = Number(exerciseConfig.maxReps || 8);
+      const minRange = Number(exerciseConfig.minReps || 6);
 
-      // Rule for progressive overload:
-      // If previous reps has hit the maximum limit of the target zone: Step up weight, reset to minimum rep zone.
-      // Else: Hit current weight for +1 rep.
-      if (prevReps >= maxReps) {
+      // Beast Algorithm rule:
+      // If previous repetitions reached or exceeded target zone: Increase weight by a micro step, reset reps to zone floor.
+      // Else: Hit current weight for at least +1 repetition.
+      if (prevReps >= maxRange) {
         return {
-          weight: prevWeight + 5, // default 5 lbs/kg step
-          reps: minReps,
+          weight: prevWeight + 5,
+          reps: minRange,
           isLevelUp: true,
-          label: `Level Up! ${prevWeight} was hit for MAX range. Increase weight!`
+          note: `Hypertrophy confirmed! Add +5 weight, reduce reps to floor.`
         };
       } else {
         return {
           weight: prevWeight,
           reps: prevReps + 1,
           isLevelUp: false,
-          label: "Increase overload by reaching +1 Rep"
+          note: `Beat the ghost! Match weight, squeeze out +1 rep.`
         };
       }
     }
 
     // ----------------------------------------------------
+    // UPDATING GRAPH TRENDS (1RM EPLEY ESTIMATOR)
     // ----------------------------------------------------
-    let activeSessionTimerInterval = null;
-    let activeSessionStartTime = null;
-    let activeSessionId = null;
+    window.renderHistoryCharts = function() {
+      const select = document.getElementById('exercise-trend-select');
+      const chosen = select.value;
+      const svg = document.getElementById('trend-line-chart');
+      const placeholder = document.getElementById('chart-placeholder');
 
-    window.startCurrentWorkout = function() {
-      const dayNum = state.profile.currentCycleDay;
-      const workoutMeta = EXERCISE_ROUTINES[dayNum];
-      if (workoutMeta.isRest) {
-        openCustomAlert("Rest Day", "You are scheduled for a recovery day. Do you want to train anyway? This will advance you to Torso A.", "Skip Rest", (confirmed) => {
-          if (confirmed) {
-            setCycleDay(1);
-            setTimeout(startCurrentWorkout, 100);
-          }
-        });
+      if (!chosen || state.history.length === 0) {
+        svg.classList.add('hidden');
+        placeholder.classList.remove('hidden');
         return;
       }
 
-      showSection('active-workout');
-      
-      document.getElementById('active-workout-name').innerText = workoutMeta.name;
-      activeSessionStartTime = new Date();
-      activeSessionId = workoutMeta.id;
-      
-      // Setup live session timers
-      clearInterval(activeSessionTimerInterval);
-      activeSessionTimerInterval = setInterval(() => {
-        const diff = Math.floor((new Date() - activeSessionStartTime) / 1000);
-        const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-        const s = String(diff % 60).padStart(2, '0');
-        document.getElementById('active-session-timer').innerText = `${h}:${m}:${s}`;
-      }, 1000);
+      // Gather matching progression nodes
+      const nodes = [];
+      state.history.forEach(session => {
+        const found = session.exercises.find(e => e.name === chosen);
+        if (found && found.sets && found.sets[0]) {
+          const primarySet = found.sets[0];
+          // Epley Formula: 1RM = w * (1 + r / 30)
+          const estimated1RM = primarySet.weight * (1 + primarySet.reps / 30);
+          nodes.push({
+            date: new Date(session.date),
+            weight: primarySet.weight,
+            reps: primarySet.reps,
+            e1RM: estimated1RM
+          });
+        }
+      });
 
-      // Render Active Exercises
-      renderActiveExercises(workoutMeta);
+      if (nodes.length < 2) {
+        svg.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        placeholder.innerText = `Only 1 performance log found for "${chosen}". Record another session to unlock the line trend tracker!`;
+        return;
+      }
+
+      // Oldest to newest pathing orientation
+      nodes.reverse();
+
+      svg.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      svg.innerHTML = "";
+
+      // Calculate Chart Space Dimensions
+      const width = svg.clientWidth || 500;
+      const height = svg.clientHeight || 200;
+      const padding = 24;
+
+      const yValues = nodes.map(n => n.e1RM);
+      const min1RM = Math.min(...yValues) * 0.94;
+      const max1RM = Math.max(...yValues) * 1.06;
+      const deltaRange = max1RM - min1RM;
+
+      let linePath = "";
+      nodes.forEach((node, idx) => {
+        const xCoord = padding + (idx / (nodes.length - 1)) * (width - padding * 2);
+        const yCoord = height - padding - ((node.e1RM - min1RM) / deltaRange) * (height - padding * 2);
+
+        if (idx === 0) {
+          linePath += `M ${xCoord} ${yCoord}`;
+        } else {
+          linePath += ` L ${xCoord} ${yCoord}`;
+        }
+
+        // Drop nodes visualization
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", xCoord);
+        dot.setAttribute("cy", yCoord);
+        dot.setAttribute("r", "5");
+        dot.setAttribute("fill", "#10b981");
+        dot.setAttribute("stroke", "#090d16");
+        dot.setAttribute("stroke-width", "2.5");
+
+        const tooltip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        tooltip.textContent = `Date: ${node.date.toLocaleDateString()}\nWeight: ${node.weight} x ${node.reps}\nEst. 1RM: ${Math.round(node.e1RM)}`;
+        dot.appendChild(tooltip);
+        svg.appendChild(dot);
+      });
+
+      // Render Stroke path line
+      const strokeLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      strokeLine.setAttribute("d", linePath);
+      strokeLine.setAttribute("fill", "none");
+      strokeLine.setAttribute("stroke", "#10b981");
+      strokeLine.setAttribute("stroke-width", "3.5");
+      strokeLine.setAttribute("stroke-linecap", "round");
+      
+      svg.insertBefore(strokeLine, svg.firstChild);
     };
 
-    function renderActiveExercises(workoutMeta) {
-      const container = document.getElementById('active-exercises-container');
-      container.innerHTML = "";
+    // ----------------------------------------------------
+    // GENERAL DIALOG MODAL CONTROLLER
+    // ----------------------------------------------------
+    let globalDialogPromiseResolver = null;
+    window.triggerCustomPrompt = function(title, body, confirmLabel = "Confirm", isDanger = false) {
+      return new Promise((resolve) => {
+        document.getElementById('dialog-title').innerText = title;
+        document.getElementById('dialog-body').innerText = body;
+        
+        const confirmBtn = document.getElementById('dialog-confirm-btn');
+        confirmBtn.innerText = confirmLabel;
+        if (isDanger) {
+          confirmBtn.className = "flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all";
+        } else {
+          confirmBtn.className = "flex-1 py-2.5 bg-brand-500 hover:bg-brand-600 text-slate-950 rounded-xl text-xs font-bold transition-all";
+        }
 
-      workoutMeta.exercises.forEach((ex, idx) => {
-        // Pull previous record for this exercise (global lookup)
-        const previousLog = findPreviousExerciseStats(ex.name);
-        
+        document.getElementById('dialog-overlay').classList.remove('hidden');
+        globalDialogPromiseResolver = resolve;
+      });
+    };
+
+    window.executeDialogCallback = function(isConfirmed) {
+      document.getElementById('dialog-overlay').classList.add('hidden');
+      if (globalDialogPromiseResolver) {
+        globalDialogPromiseResolver(isConfirmed);
+        globalDialogPromiseResolver = null;
+      }
+    };
+
+    // ----------------------------------------------------
+    // TIMELINE ROLLING CYCLE MODIFIER
+    // ----------------------------------------------------
+    window.changeActiveTimelineDay = async function(dayIndex) {
+      const routineName = DAY_NAMES[dayIndex];
+      const detailMsg = routineName.toLowerCase().includes('rest') 
+        ? `Switch schedule position to Day ${dayIndex} (${routineName})? You can log recovery check-ins directly next.`
+        : `Switch schedule to Day ${dayIndex} (${routineName})? This alters today's workout sequence.`;
+
+      const confirmed = await triggerCustomPrompt("Change Schedule Position?", detailMsg, "Switch Day");
+      if (confirmed) {
+        state.profile.currentCycleDay = parseInt(dayIndex);
+        saveToLocalFallback();
+        await pushProfileToCloud();
+        updateCoreUI();
+      }
+    };
+
+    // ----------------------------------------------------
+    // ACTIVE WORKOUT DISPATCHER
+    // ----------------------------------------------------
+    let workoutStopwatchInterval = null;
+    let workoutStartTimestamp = null;
+
+    window.startRollingWorkout = async function() {
+      const activeDay = state.profile.currentCycleDay;
+      const routineName = DAY_NAMES[activeDay];
+      const routineList = state.routines[activeDay];
+
+      // Handle Rest Check In directly on Dashboard click
+      if (routineName.toLowerCase().includes('rest')) {
+        const checkIn = await triggerCustomPrompt(
+          "Complete Recovery Rest Day?",
+          "Check in today's rest day to advance your cycle, increase consistency, and promote full physical adaptation.",
+          "Check In Rest"
+        );
+        if (checkIn) {
+          state.profile.streak += 1;
+          state.profile.completedRests += 1;
+          
+          let nextDay = state.profile.currentCycleDay + 1;
+          if (nextDay > 6) nextDay = 1;
+          state.profile.currentCycleDay = nextDay;
+
+          saveToLocalFallback();
+          await pushProfileToCloud();
+          playPRBeep();
+          triggerPRToast("RECOVERY LOGGED 🔋", "Muscles grow outside the gym! Sleep & eat big.");
+          updateCoreUI();
+        }
+        return;
+      }
+
+      if (!routineList || routineList.length === 0) {
+        const createExercise = await triggerCustomPrompt(
+          "Workout Day is Empty",
+          `You have no exercises configured for Day ${activeDay} (${routineName}) yet! Let's go to the Routines tab to customize it.`,
+          "Go to Configurator"
+        );
+        if (createExercise) {
+          showSection('routines');
+        }
+        return;
+      }
+
+      // Begin Tracking Session UI
+      showSection('active-workout');
+      document.getElementById('active-session-title').innerText = routineName;
+      
+      workoutStartTimestamp = new Date();
+      clearInterval(workoutStopwatchInterval);
+      workoutStopwatchInterval = setInterval(() => {
+        const delta = Math.floor((new Date() - workoutStartTimestamp) / 1000);
+        const hrs = String(Math.floor(delta / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((delta % 3600) / 60)).padStart(2, '0');
+        const secs = String(delta % 60).padStart(2, '0');
+        document.getElementById('active-stopwatch-label').innerText = `${hrs}:${mins}:${secs}`;
+      }, 1000);
+
+      // Render Target Panels
+      renderActiveWorkoutPage(routineList);
+    };
+
+    function renderActiveWorkoutPage(exercises) {
+      const parent = document.getElementById('active-exercises-stack');
+      parent.innerHTML = "";
+
+      exercises.forEach((ex, exIdx) => {
+        const lastPerformance = getLastStatsForExercise(ex.name);
         const card = document.createElement('div');
-        card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 transition hover:border-slate-700 flex flex-col gap-4";
-        
-        // Header
-        let prevStatsHtml = `<span class="text-xs text-slate-500">No previous stats recorded yet</span>`;
-        if (previousLog) {
-          const s1 = previousLog.sets[0] ? `${previousLog.sets[0].weight}x${previousLog.sets[0].reps}` : "-";
-          const s2 = previousLog.sets[1] ? `${previousLog.sets[1].weight}x${previousLog.sets[1].reps}` : "-";
-          const dateStr = new Date(previousLog.date).toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
-          prevStatsHtml = `
-            <span class="text-xs text-amber-500 font-bold flex items-center gap-1">
-              <i class="fa-solid fa-ghost"></i> Last (${dateStr}): Set 1: ${s1} | Set 2: ${s2}
+        card.className = "glass-card rounded-2xl p-5 md:p-6 transition hover:border-slate-800 flex flex-col gap-4";
+
+        let ghostPerformanceHtml = `<span class="text-xs text-slate-500">No baseline history logged for this movement</span>`;
+        if (lastPerformance) {
+          const setsOverview = lastPerformance.sets.map((s, sIdx) => `Set ${sIdx + 1}: ${s.weight}×${s.reps}`).join(' | ');
+          const formattedDate = new Date(lastPerformance.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+          ghostPerformanceHtml = `
+            <span class="text-xs text-amber-500 font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-ghost"></i> Last (${formattedDate}): ${setsOverview}
             </span>
           `;
         }
 
         card.innerHTML = `
-          <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800/60 pb-3 gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-900 pb-3.5 gap-2">
             <div>
-              <h3 class="font-bold text-base text-slate-100 flex items-center gap-2">
-                <span class="w-6 h-6 rounded bg-slate-800 flex items-center justify-center text-xs font-mono text-slate-400">${idx+1}</span>
+              <h3 class="font-mono font-black text-sm text-slate-100 flex items-center gap-2">
+                <span class="w-5.5 h-5.5 rounded bg-slate-900 border border-slate-800 flex items-center justify-center text-[10px] text-slate-400 font-mono">${exIdx + 1}</span>
                 ${ex.name}
               </h3>
-              <div class="mt-1 flex flex-wrap items-center gap-2.5">
-                <span class="text-xs bg-slate-800 text-slate-300 font-mono px-2 py-0.5 rounded border border-slate-700">${ex.setsRange} Target Zone</span>
-                ${prevStatsHtml}
+              <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                <span class="text-[9px] bg-slate-900 text-slate-300 font-black border border-slate-800 px-2 py-0.5 rounded uppercase tracking-wider">${ex.sets} × ${ex.minReps}-${ex.maxReps} Zone</span>
+                ${ghostPerformanceHtml}
               </div>
             </div>
-            
-            <!-- Quick View Calculator / Hypertrophy advice -->
-            <div class="text-xs bg-slate-950/80 border border-slate-800/80 rounded-lg px-3 py-2 text-right md:max-w-xs self-start md:self-auto">
-              <span class="text-[10px] text-slate-400 font-bold uppercase block tracking-wider">Hypertrophy Goal</span>
-              <span class="text-slate-300 font-mono" id="goal-hint-${idx}">Hit at least 1 rep more than previous</span>
-            </div>
           </div>
-          
-          <!-- 2 Sets Input Rows -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-            ${[0, 1].map(setIdx => {
-              const prevSet = previousLog?.sets[setIdx];
-              const target = calculateTargetForSet(ex, prevSet, setIdx);
-              
-              // Pre-fill target hints
-              let targetHint = `${target.weight} × ${target.reps} reps`;
-              if (target.isLevelUp) {
-                targetHint += ` 🚀 (Level Up!)`;
-              }
+
+          <!-- Input set cards grids -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${Array.from({ length: ex.sets }).map((_, setIdx) => {
+              const previousSetData = lastPerformance?.sets[setIdx];
+              const target = calculateTargetSetKPI(ex, previousSetData);
+
+              const previousWeight = previousSetData ? previousSetData.weight : '';
+              const previousReps = previousSetData ? previousSetData.reps : '';
 
               return `
-                <div class="bg-slate-950/50 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 relative transition-all" id="set-box-${idx}-${setIdx}">
+                <div id="set-block-${exIdx}-${setIdx}" class="bg-slate-950/40 border border-slate-900 rounded-xl p-4 flex flex-col gap-3 transition-all">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-black font-mono tracking-wider text-slate-400">SET ${setIdx + 1}</span>
-                    <span class="text-[10px] bg-slate-800 text-slate-400 font-bold px-2 py-0.5 rounded-full" id="target-label-${idx}-${setIdx}">
-                      Target: ${targetHint}
+                    <span class="text-[10px] font-mono font-black tracking-widest text-slate-500">SET ${setIdx + 1}</span>
+                    <span id="target-kpi-badge-${exIdx}-${setIdx}" class="text-[9px] bg-slate-900 border border-slate-800 text-slate-400 font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      Target: ${target.weight} × ${target.reps} ${target.isLevelUp ? '🚀' : ''}
                     </span>
                   </div>
 
-                  <!-- Inputs with increment/decrement buttons for quick gym usage -->
-                  <div class="grid grid-cols-2 gap-3">
-                    <!-- Weight Input Control -->
+                  <!-- Flex Increment Input Fields -->
+                  <div class="grid grid-cols-2 gap-3.5">
                     <div>
-                      <label class="block text-[10px] text-slate-500 font-bold uppercase tracking-wide mb-1">Weight</label>
+                      <span class="block text-[8px] text-slate-500 font-extrabold uppercase tracking-widest mb-1">Weight (lbs/kg)</span>
                       <div class="flex items-center">
-                        <button type="button" onclick="adjustInputValue('weight-${idx}-${setIdx}', -2.5)" class="px-2 py-1.5 bg-slate-800 border border-slate-700 rounded-l hover:bg-slate-700 text-slate-200 text-xs">-</button>
-                        <input type="number" step="0.5" id="weight-${idx}-${setIdx}" placeholder="${prevSet ? prevSet.weight : '45'}" 
-                          oninput="evaluateSetOverload(${idx}, ${setIdx}, '${ex.name}', ${JSON.stringify(prevSet).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})"
-                          class="w-full bg-slate-900 border-y border-slate-700 text-center font-mono font-bold text-sm text-slate-100 py-1 focus:outline-none focus:border-amber-500">
-                        <button type="button" onclick="adjustInputValue('weight-${idx}-${setIdx}', 2.5, ${idx}, ${setIdx}, '${ex.name}', ${JSON.stringify(prevSet).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2 py-1.5 bg-slate-800 border border-slate-700 rounded-r hover:bg-slate-700 text-slate-200 text-xs">+</button>
+                        <button type="button" onclick="quickStepValue('weight-in-${exIdx}-${setIdx}', -2.5, ${exIdx}, ${setIdx}, ${JSON.stringify(previousSetData).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2.5 py-1 bg-slate-900 border border-slate-800 hover:bg-slate-850 text-slate-400 rounded-l text-xs font-black transition-all">-</button>
+                        <input type="number" id="weight-in-${exIdx}-${setIdx}" placeholder="${previousWeight || '45'}" 
+                          oninput="checkOverloadKPIs(${exIdx}, ${setIdx}, ${JSON.stringify(previousSetData).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})"
+                          class="w-full bg-slate-900 border-y border-slate-800 text-center font-mono font-black text-xs text-slate-100 py-1 focus:outline-none focus:border-brand-500">
+                        <button type="button" onclick="quickStepValue('weight-in-${exIdx}-${setIdx}', 2.5, ${exIdx}, ${setIdx}, ${JSON.stringify(previousSetData).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2.5 py-1 bg-slate-900 border border-slate-800 hover:bg-slate-850 text-slate-400 rounded-r text-xs font-black transition-all">+</button>
                       </div>
                     </div>
 
-                    <!-- Reps Input Control -->
                     <div>
-                      <label class="block text-[10px] text-slate-500 font-bold uppercase tracking-wide mb-1">Reps</label>
+                      <span class="block text-[8px] text-slate-500 font-extrabold uppercase tracking-widest mb-1">Reps Hit</span>
                       <div class="flex items-center">
-                        <button type="button" onclick="adjustInputValue('reps-${idx}-${setIdx}', -1, ${idx}, ${setIdx}, '${ex.name}', ${JSON.stringify(prevSet).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2 py-1.5 bg-slate-800 border border-slate-700 rounded-l hover:bg-slate-700 text-slate-200 text-xs">-</button>
-                        <input type="number" id="reps-${idx}-${setIdx}" placeholder="${prevSet ? prevSet.reps : ex.minReps}" 
-                          oninput="evaluateSetOverload(${idx}, ${setIdx}, '${ex.name}', ${JSON.stringify(prevSet).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})"
-                          class="w-full bg-slate-900 border-y border-slate-700 text-center font-mono font-bold text-sm text-slate-100 py-1 focus:outline-none focus:border-amber-500">
-                        <button type="button" onclick="adjustInputValue('reps-${idx}-${setIdx}', 1, ${idx}, ${setIdx}, '${ex.name}', ${JSON.stringify(prevSet).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2 py-1.5 bg-slate-800 border border-slate-700 rounded-r hover:bg-slate-700 text-slate-200 text-xs">+</button>
+                        <button type="button" onclick="quickStepValue('reps-in-${exIdx}-${setIdx}', -1, ${exIdx}, ${setIdx}, ${JSON.stringify(previousSetData).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2.5 py-1 bg-slate-900 border border-slate-800 hover:bg-slate-850 text-slate-400 rounded-l text-xs font-black transition-all">-</button>
+                        <input type="number" id="reps-in-${exIdx}-${setIdx}" placeholder="${previousReps || ex.minReps}" 
+                          oninput="checkOverloadKPIs(${exIdx}, ${setIdx}, ${JSON.stringify(previousSetData).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})"
+                          class="w-full bg-slate-900 border-y border-slate-800 text-center font-mono font-black text-xs text-slate-100 py-1 focus:outline-none focus:border-brand-500">
+                        <button type="button" onclick="quickStepValue('reps-in-${exIdx}-${setIdx}', 1, ${exIdx}, ${setIdx}, ${JSON.stringify(previousSetData).replace(/"/g, '&quot;')}, ${JSON.stringify(target).replace(/"/g, '&quot;')})" class="px-2.5 py-1 bg-slate-900 border border-slate-800 hover:bg-slate-850 text-slate-400 rounded-r text-xs font-black transition-all">+</button>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Real-time Status Badge -->
-                  <div class="mt-2 text-center text-xs py-1 rounded-lg bg-slate-900/40 text-slate-500 font-bold font-mono tracking-wider border border-transparent transition-all" id="set-status-${idx}-${setIdx}">
-                    Pending Log...
+                  <!-- Live Overload Feedback Block -->
+                  <div id="set-overload-status-${exIdx}-${setIdx}" class="text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-transparent bg-slate-900/30 text-slate-500">
+                    Not Tracked Yet
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
         `;
-
-        container.appendChild(card);
-        
-        // Dynamically configure initial goals description for the head
-        const hintEl = document.getElementById(`goal-hint-${idx}`);
-        if (previousLog) {
-          const s1 = previousLog.sets[0];
-          const calculatedTarget1 = calculateTargetForSet(ex, s1, 0);
-          hintEl.innerHTML = `Set 1 Target: <span class="text-amber-400 font-bold">${calculatedTarget1.weight} × ${calculatedTarget1.reps} reps</span>`;
-        } else {
-          hintEl.innerHTML = `First Time Log! Log your baseline.`;
-        }
+        parent.appendChild(card);
       });
     }
 
     // ----------------------------------------------------
+    // LIVE INTERACTION EVALUATIONS
     // ----------------------------------------------------
-    window.adjustInputValue = function(inputId, diff, exIdx, setIdx, name, prevSet, target) {
-      const el = document.getElementById(inputId);
-      let val = Number(el.value || el.placeholder || 0);
-      val = Math.max(0, val + diff);
-      el.value = val;
-      
-      // Trigger evaluation
+    window.quickStepValue = function(elementId, stepSize, exIdx, setIdx, previousSet, target) {
+      const field = document.getElementById(elementId);
+      let numericVal = Number(field.value || field.placeholder || 0);
+      numericVal = Math.max(0, numericVal + stepSize);
+      field.value = numericVal;
+
       if (exIdx !== undefined) {
-        evaluateSetOverload(exIdx, setIdx, name, prevSet, target);
+        checkOverloadKPIs(exIdx, setIdx, previousSet, target);
       }
     };
 
-    window.evaluateSetOverload = function(exIdx, setIdx, name, prevSet, target) {
-      const weightIn = Number(document.getElementById(`weight-${exIdx}-${setIdx}`).value || 0);
-      const repsIn = Number(document.getElementById(`reps-${exIdx}-${setIdx}`).value || 0);
+    window.checkOverloadKPIs = function(exIdx, setIdx, previousSet, target) {
+      const weight = Number(document.getElementById(`weight-in-${exIdx}-${setIdx}`).value || 0);
+      const reps = Number(document.getElementById(`reps-in-${exIdx}-${setIdx}`).value || 0);
       
-      const box = document.getElementById(`set-box-${exIdx}-${setIdx}`);
-      const statusEl = document.getElementById(`set-status-${exIdx}-${setIdx}`);
+      const box = document.getElementById(`set-block-${exIdx}-${setIdx}`);
+      const statusLabel = document.getElementById(`set-overload-status-${exIdx}-${setIdx}`);
 
-      // If either field is empty, keep pending
-      if (!weightIn || !repsIn) {
-        box.className = "bg-slate-950/50 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 relative transition-all";
-        statusEl.className = "mt-2 text-center text-xs py-1 rounded-lg bg-slate-900/40 text-slate-500 font-bold font-mono tracking-wider border border-transparent";
-        statusEl.innerText = "Pending Log...";
+      if (!weight || !reps) {
+        box.className = "bg-slate-950/40 border border-slate-900 rounded-xl p-4 flex flex-col gap-3 transition-all";
+        statusLabel.className = "text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-transparent bg-slate-900/30 text-slate-500";
+        statusLabel.innerText = "Not Tracked Yet";
         return;
       }
 
-      // If no prevSet exists, baseline recorded is beaten by default
-      if (!prevSet) {
-        box.className = "bg-emerald-950/30 border border-emerald-800/80 rounded-xl p-4 flex flex-col gap-3 relative transition-all glow-beaten";
-        statusEl.className = "mt-2 text-center text-xs py-1 rounded-lg bg-emerald-950/40 text-emerald-400 font-bold font-mono tracking-wider border border-emerald-800/40 text-glow-green";
-        statusEl.innerHTML = `<i class="fa-solid fa-flag"></i> BASELINE ESTABLISHED`;
+      // No history baseline exists -> automatically logged baseline
+      if (!previousSet) {
+        box.className = "bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4 flex flex-col gap-3 transition-all neon-border-green";
+        statusLabel.className = "text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-emerald-800/30 bg-emerald-900/10 text-brand-500";
+        statusLabel.innerHTML = `<i class="fa-solid fa-flag text-[9px] mr-1"></i> Baseline Logged`;
         return;
       }
 
-      const prevWeight = Number(prevSet.weight);
-      const prevReps = Number(prevSet.reps);
+      const prevWeight = Number(previousSet.weight);
+      const prevReps = Number(previousSet.reps);
 
-      // Estimated 1RM calculation (Epley formula) to capture nuanced overload
-      const current1RM = weightIn * (1 + repsIn / 30);
-      const prev1RM = prevWeight * (1 + prevReps / 30);
+      const tWeight = Number(target.weight);
+      const tReps = Number(target.reps);
 
-      const targetWeight = Number(target.weight);
-      const targetReps = Number(target.reps);
-
-      // Evaluate Overload States
-      if (weightIn >= targetWeight && repsIn >= targetReps) {
-        // Monster Beaten Target!
-        box.className = "bg-amber-950/30 border border-amber-800/80 rounded-xl p-4 flex flex-col gap-3 relative transition-all glow-hyper animate-pulse";
-        statusEl.className = "mt-2 text-center text-xs py-1 rounded-lg bg-amber-950/40 text-amber-400 font-bold font-mono tracking-wider border border-amber-800/40 text-glow-orange";
-        statusEl.innerHTML = `<i class="fa-solid fa-crown text-amber-400"></i> OVERLOAD TARGET OBLITERATED!`;
-        triggerRestTimerOnBeating();
-      } else if (weightIn > prevWeight || (weightIn === prevWeight && repsIn > prevReps)) {
-        // Overloaded Last Time!
-        box.className = "bg-emerald-950/30 border border-emerald-800/80 rounded-xl p-4 flex flex-col gap-3 relative transition-all glow-beaten";
-        statusEl.className = "mt-2 text-center text-xs py-1 rounded-lg bg-emerald-950/40 text-emerald-400 font-bold font-mono tracking-wider border border-emerald-800/40 text-glow-green";
-        statusEl.innerHTML = `<i class="fa-solid fa-fire text-emerald-400"></i> LOG BOOK BEATEN!`;
-        triggerRestTimerOnBeating();
-      } else if (weightIn === prevWeight && repsIn === prevReps) {
-        // Matched exactly
-        box.className = "bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-3 relative transition-all";
-        statusEl.className = "mt-2 text-center text-xs py-1 rounded-lg bg-blue-950/40 text-blue-400 font-bold font-mono tracking-wider border border-blue-800/40";
-        statusEl.innerHTML = `<i class="fa-solid fa-handshake"></i> MATCHED PREVIOUS SCORE`;
+      // Conditions for crushing target
+      if (weight >= tWeight && reps >= tReps) {
+        box.className = "bg-amber-950/20 border border-amber-800/50 rounded-xl p-4 flex flex-col gap-3 transition-all neon-border-amber";
+        statusLabel.className = "text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-amber-800/30 bg-amber-900/10 text-brand-accent";
+        statusLabel.innerHTML = `<i class="fa-solid fa-crown text-[9px] mr-1"></i> Target Pulverized!`;
+        launchRestTimerOnTrigger();
+      } else if (weight > prevWeight || (weight === prevWeight && reps > prevReps)) {
+        // Clear log beat progressive overload
+        box.className = "bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4 flex flex-col gap-3 transition-all neon-border-green";
+        statusLabel.className = "text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-emerald-800/30 bg-emerald-900/10 text-brand-500";
+        statusLabel.innerHTML = `<i class="fa-solid fa-fire text-[9px] mr-1"></i> Log Book Overload Beat!`;
+        launchRestTimerOnTrigger();
+      } else if (weight === prevWeight && reps === prevReps) {
+        // Matched scores
+        box.className = "bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-3 transition-all";
+        statusLabel.className = "text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-slate-800 bg-slate-950/30 text-indigo-400";
+        statusLabel.innerHTML = `<i class="fa-solid fa-handshake text-[9px] mr-1"></i> Matched Previous Lift`;
       } else {
-        // Under target
-        box.className = "bg-red-950/20 border border-red-900/40 rounded-xl p-4 flex flex-col gap-3 relative transition-all";
-        statusEl.className = "mt-2 text-center text-xs py-1 rounded-lg bg-red-950/40 text-red-400 font-bold font-mono tracking-wider border border-red-900/40";
-        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> UNDER PREVIOUS LOG`;
+        // Regressed
+        box.className = "bg-red-950/15 border border-red-950 rounded-xl p-4 flex flex-col gap-3 transition-all";
+        statusLabel.className = "text-[9px] font-mono font-black uppercase text-center tracking-widest py-1.5 rounded-lg border border-red-950 bg-red-950/20 text-brand-danger";
+        statusLabel.innerHTML = `<i class="fa-solid fa-arrow-trend-down text-[9px] mr-1"></i> Under Log Book Target`;
       }
     };
 
     // ----------------------------------------------------
+    // RECOVERY REST TIMER FLOW
     // ----------------------------------------------------
-    let restTimerInterval = null;
-    let restTimerSecondsLeft = 0;
-    let restTimerTotalSeconds = 90; // Standard recovery time is 90 seconds
+    let restWidgetInterval = null;
+    let restTimeRemaining = 0;
+    let restTimeAllocatedTotal = 90;
 
-    function triggerRestTimerOnBeating() {
-      // Trigger a visual rest block if it's not active to prompt lifter recovery
-      if (restTimerInterval === null) {
-        playBeep(523.25, 0.1, "sine"); // standard feedback sound
-        setTimeout(() => playBeep(659.25, 0.1, "sine"), 100);
-        startRestTimer(90);
+    function launchRestTimerOnTrigger() {
+      if (restWidgetInterval === null) {
+        triggerFeedbackSound(523.25, 0.08, "sine");
+        setTimeout(() => triggerFeedbackSound(659.25, 0.08, "sine"), 80);
+        triggerRestCountdown(90);
       }
     }
 
-    window.startRestTimer = function(seconds) {
-      clearInterval(restTimerInterval);
-      restTimerTotalSeconds = seconds;
-      restTimerSecondsLeft = seconds;
+    window.triggerRestCountdown = function(seconds) {
+      clearInterval(restWidgetInterval);
+      restTimeAllocatedTotal = seconds;
+      restTimeRemaining = seconds;
       
-      const panel = document.getElementById('rest-timer-panel');
+      const panel = document.getElementById('rest-timer-widget');
       panel.classList.remove('hidden');
 
-      updateRestTimerUI();
+      updateRestPanelUI();
 
-      restTimerInterval = setInterval(() => {
-        restTimerSecondsLeft--;
-        updateRestTimerUI();
+      restWidgetInterval = setInterval(() => {
+        restTimeRemaining--;
+        updateRestPanelUI();
 
-        if (restTimerSecondsLeft <= 0) {
-          clearInterval(restTimerInterval);
-          restTimerInterval = null;
+        if (restTimeRemaining <= 0) {
+          clearInterval(restWidgetInterval);
+          restWidgetInterval = null;
           panel.classList.add('hidden');
-          // Play loud end rest notice
-          playSuccessSound();
-          showTriggerCelebration("REST OVER!", "Beast mode back on. Step up to the next set!");
+          playRestEndBeep();
+          triggerPRToast("RECOVERY MET ⚡", "Attack your next progressive overload set now!");
         }
       }, 1000);
     };
 
-    function updateRestTimerUI() {
-      const countdownEl = document.getElementById('rest-timer-countdown');
-      const progressEl = document.getElementById('rest-timer-progress');
-      
-      countdownEl.innerText = `${restTimerSecondsLeft}s`;
-      
-      // Calculate SVG dash offset percentage
-      const percent = (restTimerSecondsLeft / restTimerTotalSeconds) * 100;
-      progressEl.setAttribute('stroke-dasharray', `${percent}, 100`);
+    function updateRestPanelUI() {
+      const percentValue = (restTimeRemaining / restTimeAllocatedTotal) * 100;
+      document.getElementById('rest-countdown-text').innerText = `${restTimeRemaining}s`;
+      document.getElementById('rest-ring-progress').setAttribute('stroke-dasharray', `${percentValue}, 100`);
     }
 
-    window.adjustRestTimer = function(seconds) {
-      restTimerSecondsLeft = Math.max(5, restTimerSecondsLeft + seconds);
-      updateRestTimerUI();
+    window.changeRestTimer = function(offset) {
+      restTimeRemaining = Math.max(5, restTimeRemaining + offset);
+      updateRestPanelUI();
     };
 
-    window.cancelRestTimer = function() {
-      clearInterval(restTimerInterval);
-      restTimerInterval = null;
-      document.getElementById('rest-timer-panel').classList.add('hidden');
+    window.dismissRestTimer = function() {
+      clearInterval(restWidgetInterval);
+      restWidgetInterval = null;
+      document.getElementById('rest-timer-widget').classList.add('hidden');
     };
 
-    // Confetti particles generator
-    function runConfetti() {
+    // ----------------------------------------------------
+    // DYNAMIC CONFETTI ENGINE
+    // ----------------------------------------------------
+    function startConfettiSpam() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       
       let particles = [];
-      for (let i = 0; i < 120; i++) {
+      for (let idx = 0; idx < 100; idx++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height - canvas.height,
-          r: Math.random() * 6 + 4,
-          d: Math.random() * canvas.height,
-          color: `hsl(${Math.random() * 360}, 80%, 60%)`,
-          tilt: Math.random() * 10 - 5,
-          tiltAngleIncremental: Math.random() * 0.07 + 0.02,
-          tiltAngle: 0
+          size: Math.random() * 5 + 3,
+          drift: Math.random() * canvas.height,
+          color: `hsl(${Math.random() * 360}, 85%, 55%)`,
+          sway: Math.random() * 8 - 4,
+          swayIncrement: Math.random() * 0.06 + 0.02,
+          swayAngle: 0
         });
       }
 
-      function draw() {
+      function update() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach((p, index) => {
-          p.tiltAngle += p.tiltAngleIncremental;
-          p.y += (p.r + p.d) / 20;
-          p.x += Math.sin(p.tiltAngle);
-          p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+        particles.forEach((p, pIdx) => {
+          p.swayAngle += p.swayIncrement;
+          p.y += (p.size + p.drift) / 22;
+          p.x += Math.sin(p.swayAngle);
+          p.sway = Math.sin(p.swayAngle - pIdx / 3.5) * 12;
 
           ctx.beginPath();
-          ctx.lineWidth = p.r;
+          ctx.lineWidth = p.size;
           ctx.strokeStyle = p.color;
-          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
-          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.moveTo(p.x + p.sway + p.size / 2, p.y);
+          ctx.lineTo(p.x + p.sway, p.y + p.sway + p.size / 2);
           ctx.stroke();
         });
         
         particles = particles.filter(p => p.y <= canvas.height);
         if (particles.length > 0) {
-          requestAnimationFrame(draw);
+          requestAnimationFrame(update);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
       }
-      draw();
+      update();
     }
 
-    // Custom alert modal replacement
-    let activeAlertCallback = null;
-    window.openCustomAlert = function(title, body, confirmText, callback) {
-      document.getElementById('alert-title').innerText = title;
-      document.getElementById('alert-body').innerText = body;
-      document.getElementById('alert-btn-confirm').innerText = confirmText;
-      document.getElementById('alert-modal').classList.remove('hidden');
-      activeAlertCallback = callback;
-    };
+    function triggerPRToast(title, subtitle) {
+      const banner = document.getElementById('pr-shoutout-overlay');
+      document.getElementById('pr-detail-tag').innerText = subtitle;
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2500);
+    }
 
-    window.closeAlertModal = function(confirmed) {
-      document.getElementById('alert-modal').classList.add('hidden');
-      if (activeAlertCallback) {
-        activeAlertCallback(confirmed);
-        activeAlertCallback = null;
+    // ----------------------------------------------------
+    // SAVING WORKOUT SESSIONS
+    // ----------------------------------------------------
+    window.confirmCancelActiveWorkout = async function() {
+      const discard = await triggerCustomPrompt(
+        "Abandon Active Workout?",
+        "Are you sure you want to stop this training session? All inputted set results for today will be permanently lost.",
+        "Discard Session",
+        true
+      );
+      if (discard) {
+        clearInterval(workoutStopwatchInterval);
+        dismissRestTimer();
+        showSection('home');
       }
     };
 
-    function showTriggerCelebration(title, detail) {
-      const overlay = document.getElementById('celebration-overlay');
-      document.getElementById('celebration-detail-text').innerText = detail;
-      overlay.classList.remove('hidden');
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-      }, 3000);
-    }
+    window.triggerFinishWorkoutSequence = async function() {
+      const activeDay = state.profile.currentCycleDay;
+      const routineName = DAY_NAMES[activeDay];
+      const routineList = state.routines[activeDay];
 
-    // ----------------------------------------------------
-    // ----------------------------------------------------
-    window.confirmExitWorkout = function() {
-      openCustomAlert(
-        "Discard Session?",
-        "Are you sure you want to exit your active training session? All unsaved inputs for this workout will be lost.",
-        "Discard Session",
-        (confirmed) => {
-          if (confirmed) {
-            clearInterval(activeSessionTimerInterval);
-            cancelRestTimer();
-            showSection('dashboard');
-          }
-        }
-      );
-    };
+      const compileExercises = [];
+      let totalSetsFilled = 0;
+      let beatenSetsFilled = 0;
 
-    window.finishWorkout = function() {
-      const dayNum = state.profile.currentCycleDay;
-      const workoutMeta = EXERCISE_ROUTINES[dayNum];
-      
-      // Calculate compiled details
-      const loggedExercises = [];
-      let totalSetsLogged = 0;
-      let totalSetsBeaten = 0;
+      routineList.forEach((ex, exIdx) => {
+        const setNodes = [];
+        const previousExerciseLog = getLastStatsForExercise(ex.name);
 
-      workoutMeta.exercises.forEach((ex, idx) => {
-        const sets = [];
-        const previousLog = findPreviousExerciseStats(ex.name);
+        for (let setIdx = 0; setIdx < ex.sets; setIdx++) {
+          const wField = document.getElementById(`weight-in-${exIdx}-${setIdx}`);
+          const rField = document.getElementById(`reps-in-${exIdx}-${setIdx}`);
 
-        for (let setIdx = 0; setIdx < 2; setIdx++) {
-          const wInput = document.getElementById(`weight-${idx}-${setIdx}`);
-          const rInput = document.getElementById(`reps-${idx}-${setIdx}`);
-          
-          if (wInput && rInput) {
-            const wVal = Number(wInput.value);
-            const rVal = Number(rInput.value);
-            
-            if (wVal && rVal) {
-              totalSetsLogged++;
+          if (wField && rField) {
+            const weightVal = Number(wField.value);
+            const repsVal = Number(rField.value);
+
+            if (weightVal && repsVal) {
+              totalSetsFilled++;
               let beaten = false;
               let baseline = false;
 
-              if (previousLog) {
-                const prevSet = previousLog.sets[setIdx];
+              if (previousExerciseLog) {
+                const prevSet = previousExerciseLog.sets[setIdx];
                 if (prevSet) {
                   const pW = Number(prevSet.weight);
                   const pR = Number(prevSet.reps);
-                  if (wVal > pW || (wVal === pW && rVal > pR)) {
+                  if (weightVal > pW || (weightVal === pW && repsVal > pR)) {
                     beaten = true;
-                    totalSetsBeaten++;
+                    beatenSetsFilled++;
                   }
                 } else {
                   beaten = true;
-                  totalSetsBeaten++;
+                  beatenSetsFilled++;
                 }
               } else {
                 baseline = true;
-                totalSetsBeaten++; // Baselines are initial victories
+                beatenSetsFilled++; // Baselines are initial victories
               }
 
-              sets.push({ weight: wVal, reps: rVal, beaten, baseline });
+              setNodes.push({ weight: weightVal, reps: repsVal, beaten, baseline });
             }
           }
         }
 
-        if (sets.length > 0) {
-          loggedExercises.push({
+        if (setNodes.length > 0) {
+          compileExercises.push({
             name: ex.name,
-            sets: sets
+            sets: setNodes
           });
         }
       });
 
-      if (loggedExercises.length === 0) {
-        openCustomAlert(
-          "No logs registered",
-          "You must enter at least one set weight and rep amount to complete this workout session.",
-          "Keep Training",
-          () => {}
+      if (compileExercises.length === 0) {
+        await triggerCustomPrompt(
+          "Empty Session Log",
+          "You must enter at least one weight and rep amount to complete this session.",
+          "Back to Workout"
         );
         return;
       }
 
-      // Finish workout and compile session
-      const durationSeconds = Math.floor((new Date() - activeSessionStartTime) / 1000);
-      const newSession = {
-        workoutId: workoutMeta.id,
-        workoutName: workoutMeta.name,
+      const elapsedSeconds = Math.floor((new Date() - workoutStartTimestamp) / 1000);
+      const compiledSessionPayload = {
+        workoutId: `day_${activeDay}`,
+        workoutName: routineName,
         date: new Date().toISOString(),
-        duration: durationSeconds,
-        exercises: loggedExercises,
-        beatenRatio: totalSetsLogged > 0 ? (totalSetsBeaten / totalSetsLogged) : 0
+        duration: elapsedSeconds,
+        exercises: compileExercises,
+        beatenRatio: totalSetsFilled > 0 ? (beatenSetsFilled / totalSetsFilled) : 0
       };
 
-      // Add to head of history
-      state.history.unshift(newSession);
+      // Unshift session record to index
+      state.history.unshift(compiledSessionPayload);
 
-      // Adjust schedule progression
-      let nextDayNum = state.profile.currentCycleDay + 1;
-      if (nextDayNum > 6) nextDayNum = 1;
-      state.profile.currentCycleDay = nextDayNum;
+      // Increment cycle pointer rolling day
+      let nextDay = state.profile.currentCycleDay + 1;
+      if (nextDay > 6) nextDay = 1;
+      state.profile.currentCycleDay = nextDay;
 
-      // Update streaks
+      // Increment Consistency streak
       const todayString = new Date().toISOString().split('T')[0];
       if (state.profile.lastCompletedDate !== todayString) {
         state.profile.streak += 1;
         state.profile.lastCompletedDate = todayString;
       }
 
-      // Overload Badge Tier Calculation
-      const totalSuccessfulSaves = state.history.length;
-      if (totalSuccessfulSaves >= 20) {
-        state.profile.overloadLevel = "Lord of Hypertrophy";
-      } else if (totalSuccessfulSaves >= 10) {
-        state.profile.overloadLevel = "Iron Alchemist";
-      } else if (totalSuccessfulSaves >= 5) {
-        state.profile.overloadLevel = "Weight Conqueror";
+      // Re-evaluate rank badges
+      const totalHistoryLength = state.history.length;
+      if (totalHistoryLength >= 25) {
+        state.profile.overloadRank = "Hypertrophy Overlord";
+      } else if (totalHistoryLength >= 12) {
+        state.profile.overloadRank = "Iron Champion";
+      } else if (totalHistoryLength >= 5) {
+        state.profile.overloadRank = "Hypertrophy Veteran";
       } else {
-        state.profile.overloadLevel = "Beast Initiate";
+        state.profile.overloadRank = "Beast Initiate";
       }
 
-      // Save States
-      saveToLocalStorage();
-      pushHistoryToCloud(newSession);
+      // Save and Push State
+      saveToLocalFallback();
+      await appendHistoryToCloud(compiledSessionPayload);
 
-      // Stop Timers
-      clearInterval(activeSessionTimerInterval);
-      cancelRestTimer();
+      // Reset Stopwatches
+      clearInterval(workoutStopwatchInterval);
+      dismissRestTimer();
 
-      // Fun celebratory triggers
-      playTriumphSound();
-      runConfetti();
-      showTriggerCelebration(
+      // UI Celebrate Flow triggers
+      playPRBeep();
+      startConfettiSpam();
+      triggerPRToast(
         "WORKOUT RECORDED! 🏆", 
-        `You beat the log book on ${Math.round(newSession.beatenRatio * 100)}% of your exercises! Your schedule progressed.`
+        `You beat the log book on ${Math.round(compiledSessionPayload.beatenRatio * 100)}% of tracked lifts!`
       );
 
-      // Reload UI
-      updateUI();
-      showSection('dashboard');
+      updateCoreUI();
+      showSection('home');
     };
 
     // ----------------------------------------------------
+    // TIMELINE RENDER FLOWS
     // ----------------------------------------------------
-    window.renderHistoryList = function() {
-      const container = document.getElementById('history-container');
-      const filterValue = document.getElementById('history-filter').value;
-      
-      container.innerHTML = "";
+    function renderHistoryListTimeline() {
+      const feed = document.getElementById('history-feed-container');
+      feed.innerHTML = "";
 
-      // Group & filter history logs
-      let filteredLogs = [...state.history];
-
-      if (filteredLogs.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-slate-500 text-sm">
-            <i class="fa-solid fa-file-circle-minus text-3xl mb-2 text-slate-600"></i>
-            <p>No logged history found yet. Clear the templates to populate logs!</p>
+      if (state.history.length === 0) {
+        feed.innerHTML = `
+          <div class="text-center py-10 text-slate-500 text-xs">
+            <i class="fa-solid fa-file-invoice text-3xl text-slate-800 mb-2.5 block"></i>
+            Progress logbook is empty. Begin training to record baseline results!
           </div>
         `;
-        document.getElementById('history-svg-chart').classList.add('hidden');
-        document.getElementById('chart-fallback-text').classList.remove('hidden');
         return;
       }
 
-      filteredLogs.forEach((session, sIdx) => {
-        // Find matching exercises for visual listing
-        const matchingExercises = filterValue === "all" 
-          ? session.exercises 
-          : session.exercises.filter(e => e.name === filterValue);
-
-        if (matchingExercises.length === 0) return;
-
-        const date = new Date(session.date);
-        const dateStr = date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-        const timeStr = date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-
+      state.history.forEach((session, index) => {
         const card = document.createElement('div');
-        card.className = "bg-slate-950/60 border border-slate-850 rounded-xl p-4 flex flex-col gap-3 transition hover:border-slate-800";
+        card.className = "bg-slate-900/30 border border-slate-900 rounded-xl p-4 flex flex-col gap-3.5 transition hover:border-slate-800";
         
-        const durationMin = Math.round(session.duration / 60);
+        const eventDate = new Date(session.date);
+        const dayStr = eventDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+        const timeStr = eventDate.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        const timeSpentMin = Math.round(session.duration / 60);
 
         card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="flex items-center justify-between border-b border-slate-900 pb-2.5">
             <div>
-              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">${dateStr} @ ${timeStr}</span>
-              <h4 class="font-mono font-bold text-sm text-slate-200 mt-0.5">${session.workoutName}</h4>
+              <span class="text-[9px] uppercase font-black text-slate-500 tracking-wider">${dayStr} • ${timeStr}</span>
+              <h4 class="font-mono font-black text-xs text-slate-300 mt-0.5">${session.workoutName}</h4>
             </div>
-            <div class="flex items-center gap-3 text-right">
-              <span class="text-xs text-slate-400"><i class="fa-solid fa-clock mr-1"></i> ${durationMin} min</span>
-              <button onclick="deleteWorkoutSession('${session.id || sIdx}')" class="text-slate-600 hover:text-red-400 transition text-xs">
-                <i class="fa-solid fa-trash"></i>
+            <div class="flex items-center gap-3">
+              <span class="text-[10px] text-slate-400 font-bold"><i class="fa-solid fa-clock text-[9px] mr-1 text-slate-500"></i>${timeSpentMin}m</span>
+              <button onclick="triggerDeleteHistoryLog('${session.id || index}')" class="text-slate-600 hover:text-red-500 transition-all">
+                <i class="fa-solid fa-trash-can text-xs"></i>
               </button>
             </div>
           </div>
-          
-          <div class="space-y-2">
-            ${matchingExercises.map(ex => {
+
+          <div class="space-y-1.5">
+            ${session.exercises.map(ex => {
               return `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs py-1.5 px-2 bg-slate-900/60 rounded border border-slate-800/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs py-1.5 px-2 bg-slate-950/40 rounded border border-slate-900">
                   <span class="font-bold text-slate-300">${ex.name}</span>
                   <div class="flex gap-2.5 mt-1.5 sm:mt-0 font-mono">
-                    ${ex.sets.map((s, idx) => {
-                      let tagClass = "bg-slate-800 text-slate-400 border border-slate-700";
-                      let label = `Set ${idx+1}`;
+                    ${ex.sets.map((s, sIdx) => {
+                      let pillClass = "bg-slate-900 text-slate-500 border border-slate-850";
+                      let indicatorLabel = `Set ${sIdx + 1}`;
                       if (s.beaten) {
-                        tagClass = "bg-emerald-950/60 text-emerald-400 border border-emerald-800/60";
-                        label = `<i class="fa-solid fa-fire mr-0.5"></i> Set ${idx+1}`;
+                        pillClass = "bg-emerald-950/40 text-brand-500 border border-emerald-900/40";
+                        indicatorLabel = `<i class="fa-solid fa-fire mr-0.5"></i> Set ${sIdx+1}`;
                       } else if (s.baseline) {
-                        tagClass = "bg-blue-950/60 text-blue-400 border border-blue-800/60";
-                        label = `<i class="fa-solid fa-flag mr-0.5"></i> Set ${idx+1}`;
+                        pillClass = "bg-brand-500/10 text-brand-500 border border-brand-500/20";
+                        indicatorLabel = `<i class="fa-solid fa-flag mr-0.5"></i> Set ${sIdx+1}`;
                       }
-                      return `<span class="px-2.5 py-0.5 rounded ${tagClass}">${label}: ${s.weight} × ${s.reps}</span>`;
+                      return `<span class="px-2 py-0.5 rounded text-[10px] ${pillClass}">${indicatorLabel}: ${s.weight}×${s.reps}</span>`;
                     }).join('')}
                   </div>
                 </div>
@@ -1345,257 +1603,238 @@
             }).join('')}
           </div>
         `;
-        container.appendChild(card);
+        feed.appendChild(card);
       });
-
-      // Render chart curve
-      drawOverloadCurve(filterValue);
-    };
-
-    // Draw customizable dynamic SVG chart for exercise progress
-    function drawOverloadCurve(exerciseName) {
-      const svg = document.getElementById('history-svg-chart');
-      const fallback = document.getElementById('chart-fallback-text');
-      
-      if (exerciseName === "all" || state.history.length < 2) {
-        svg.classList.add('hidden');
-        fallback.classList.remove('hidden');
-        fallback.innerText = exerciseName === "all" 
-          ? "Select a specific exercise above to view progressive overload curves" 
-          : "Log at least 2 workouts for this exercise to generate overload curve charts";
-        return;
-      }
-
-      // Filter historical sets for this exercise
-      const points = [];
-      state.history.forEach(session => {
-        const matchingEx = session.exercises.find(e => e.name === exerciseName);
-        if (matchingEx && matchingEx.sets && matchingEx.sets[0]) {
-          // Use estimated 1RM calculated as indicator for the visual overload curve
-          const set = matchingEx.sets[0];
-          const estimated1RM = set.weight * (1 + set.reps / 30);
-          points.push({
-            date: new Date(session.date),
-            weight: set.weight,
-            reps: set.reps,
-            e1RM: estimated1RM
-          });
-        }
-      });
-
-      // Need at least 2 logs
-      if (points.length < 2) {
-        svg.classList.add('hidden');
-        fallback.classList.remove('hidden');
-        fallback.innerText = `Only 1 entry recorded for "${exerciseName}". Log more to draw curves.`;
-        return;
-      }
-
-      // Format from oldest to newest
-      points.reverse();
-
-      svg.classList.remove('hidden');
-      fallback.classList.add('hidden');
-      svg.innerHTML = ""; // Clear current graphics
-
-      // Calculate bounds
-      const values = points.map(p => p.e1RM);
-      const minVal = Math.min(...values) * 0.95;
-      const maxVal = Math.max(...values) * 1.05;
-      const valRange = maxVal - minVal;
-
-      const width = svg.clientWidth || 500;
-      const height = svg.clientHeight || 150;
-      const padding = 20;
-
-      let dPath = "";
-      points.forEach((p, idx) => {
-        const x = padding + (idx / (points.length - 1)) * (width - padding * 2);
-        const y = height - padding - ((p.e1RM - minVal) / valRange) * (height - padding * 2);
-        
-        if (idx === 0) {
-          dPath += `M ${x} ${y}`;
-        } else {
-          dPath += ` L ${x} ${y}`;
-        }
-
-        // Draw point circle
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("cx", x);
-        circle.setAttribute("cy", y);
-        circle.setAttribute("r", "5");
-        circle.setAttribute("fill", "#10b981");
-        circle.setAttribute("stroke", "#020617");
-        circle.setAttribute("stroke-width", "2");
-        
-        // Tooltip detail title
-        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-        title.textContent = `Date: ${p.date.toLocaleDateString()}\nEst 1RM: ${Math.round(p.e1RM)} lbs/kg\nLogged: ${p.weight} x ${p.reps}`;
-        circle.appendChild(title);
-
-        svg.appendChild(circle);
-      });
-
-      // Draw Connection line
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", dPath);
-      path.setAttribute("fill", "none");
-      path.setAttribute("stroke", "#10b981");
-      path.setAttribute("stroke-width", "3");
-      path.setAttribute("stroke-linecap", "round");
-      
-      svg.insertBefore(path, svg.firstChild);
     }
 
-    window.deleteWorkoutSession = function(identifier) {
-      openCustomAlert(
-        "Delete workout session?",
-        "Are you sure you want to delete this recorded session? This will remove these sets from your overload history calculations.",
+    window.triggerDeleteHistoryLog = async function(reference) {
+      const confirmDelete = await triggerCustomPrompt(
+        "Delete History Log?",
+        "Are you sure you want to delete this session? This will remove this entry from your trend metrics.",
         "Delete",
-        async (confirmed) => {
-          if (confirmed) {
-            if (typeof identifier === 'string' && isNaN(identifier)) {
-              // Firebase delete (RULE 1: Target path `/artifacts/{appId}/users/{userId}/history/{docId}`)
-              if (currentUser && db) {
-                const userId = currentUser.uid;
-                await deleteDoc(doc(db, 'artifacts', appId, 'users', userId, 'history', identifier));
-              }
-            }
-            
-            // Local fallback cleanup
-            if (!isNaN(identifier)) {
-              state.history.splice(parseInt(identifier), 1);
-            } else {
-              state.history = state.history.filter(h => h.id !== identifier);
-            }
+        true
+      );
 
-            saveToLocalStorage();
-            updateUI();
+      if (confirmDelete) {
+        if (typeof reference === 'string' && isNaN(reference)) {
+          if (currentUser && db) {
+            const userId = currentUser.uid;
+            await deleteDoc(doc(db, 'artifacts', appId, 'users', userId, 'history', reference));
           }
         }
-      );
-    };
 
-    window.resetAllHistoryLogs = function() {
-      openCustomAlert(
-        "Reset All Gym Logs?",
-        "Warning! This will clear all recorded progress history from the database. This action is permanent.",
-        "Reset Everything",
-        async (confirmed) => {
-          if (confirmed) {
-            if (currentUser && db) {
-              const userId = currentUser.uid;
-              const historyColRef = collection(db, 'artifacts', appId, 'users', userId, 'history');
-              const historySnap = await getDocs(historyColRef);
-              historySnap.forEach(async (doc) => {
-                await deleteDoc(doc.ref);
-              });
-            }
-            state.history = [];
-            state.profile.streak = 0;
-            state.profile.lastCompletedDate = null;
-            state.profile.overloadLevel = "Beast Initiate";
-            
-            saveToLocalStorage();
-            await pushFullStateToCloud();
-            updateUI();
-          }
+        if (!isNaN(reference)) {
+          state.history.splice(parseInt(reference), 1);
+        } else {
+          state.history = state.history.filter(h => h.id !== reference);
         }
-      );
+
+        saveToLocalFallback();
+        updateCoreUI();
+      }
     };
 
     // ----------------------------------------------------
+    // ROUTINES MANAGER METHODS (Add/Delete custom movements)
     // ----------------------------------------------------
-    function updateUI() {
-      const profile = state.profile;
-      const dayNum = profile.currentCycleDay;
-      const workoutMeta = EXERCISE_ROUTINES[dayNum];
+    window.openAddExerciseModal = function() {
+      // Set default selected option to active dashboard cycle day
+      document.getElementById('form-exercise-day').value = state.profile.currentCycleDay;
+      document.getElementById('form-exercise-name').value = "";
+      document.getElementById('form-exercise-sets').value = 2;
+      document.getElementById('form-exercise-min-reps').value = 6;
+      document.getElementById('form-exercise-max-reps').value = 8;
+      document.getElementById('exercise-form-overlay').classList.remove('hidden');
+    };
 
-      // Update Dashboard Main Card
-      document.getElementById('dashboard-current-day-num').innerText = `DAY ${dayNum}`;
-      document.getElementById('dashboard-current-day-name').innerText = workoutMeta.name;
+    window.closeAddExerciseModal = function() {
+      document.getElementById('exercise-form-overlay').classList.add('hidden');
+    };
+
+    window.saveCustomExerciseFromModal = async function() {
+      const targetDay = parseInt(document.getElementById('form-exercise-day').value);
+      const name = document.getElementById('form-exercise-name').value.trim();
+      const sets = parseInt(document.getElementById('form-exercise-sets').value);
+      const minReps = parseInt(document.getElementById('form-exercise-min-reps').value);
+      const maxReps = parseInt(document.getElementById('form-exercise-max-reps').value);
+
+      if (!name) {
+        await triggerCustomPrompt("Input Error", "Exercise name cannot be empty.", "Okay");
+        return;
+      }
+
+      const freshExercise = { name, sets, minReps, maxReps };
+
+      if (!state.routines[targetDay]) {
+        state.routines[targetDay] = [];
+      }
+
+      state.routines[targetDay].push(freshExercise);
       
-      // Update stats counters
-      document.getElementById('stat-streak').innerText = `${profile.streak} Days`;
-      document.getElementById('header-streak').innerText = profile.streak;
-      document.getElementById('stat-level').innerText = profile.overloadLevel;
+      saveToLocalFallback();
+      await pushProfileToCloud();
+      
+      closeAddExerciseModal();
+      updateCoreUI();
 
-      // Overload Ratio logic (percentage of beaten logs inside recent 5 workouts)
-      let calculatedRatio = 0;
-      let evaluatedSetsCount = 0;
-      let beatenSetsCount = 0;
+      // Expand custom accordion day for feedback
+      toggleRoutineAccordion(targetDay);
+    };
 
-      const recentSessions = state.history.slice(0, 5);
-      recentSessions.forEach(session => {
+    window.triggerDeleteExercise = async function(dayIndex, exerciseName) {
+      const confirmDelete = await triggerCustomPrompt(
+        "Delete Custom Exercise?",
+        `Are you sure you want to remove "${exerciseName}" from your Day ${dayIndex} (${DAY_NAMES[dayIndex]}) routine?`,
+        "Remove",
+        true
+      );
+
+      if (confirmDelete) {
+        state.routines[dayIndex] = state.routines[dayIndex].filter(ex => ex.name !== exerciseName);
+        saveToLocalFallback();
+        await pushProfileToCloud();
+        updateCoreUI();
+        toggleRoutineAccordion(dayIndex);
+      }
+    };
+
+    function renderRoutinesConfiguratorTab() {
+      [1, 2, 4, 5].forEach(dayIdx => {
+        const countLabel = document.getElementById(`exercise-count-${dayIdx}`);
+        const listDiv = document.getElementById(`routine-list-${dayIdx}`);
+        
+        const routineArr = state.routines[dayIdx] || [];
+        countLabel.innerText = `${routineArr.length} Exercises Configured`;
+        listDiv.innerHTML = "";
+
+        if (routineArr.length === 0) {
+          listDiv.innerHTML = `
+            <div class="text-center py-4 text-slate-500 text-xs">
+              No exercises mapped to today yet. Add one to begin!
+            </div>
+          `;
+          return;
+        }
+
+        routineArr.forEach(ex => {
+          const row = document.createElement('div');
+          row.className = "flex items-center justify-between text-xs py-2 px-3 bg-slate-900 border border-slate-850 rounded-xl";
+          row.innerHTML = `
+            <div>
+              <p class="font-extrabold text-slate-200">${ex.name}</p>
+              <p class="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider font-mono">${ex.sets} Sets • ${ex.minReps}-${ex.maxReps} Rep Range</p>
+            </div>
+            <button onclick="triggerDeleteExercise(${dayIdx}, '${ex.name}')" class="text-slate-600 hover:text-brand-danger transition-all p-1.5 hover:bg-red-950/20 rounded-lg">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          `;
+          listDiv.appendChild(row);
+        });
+      });
+    }
+
+    // ----------------------------------------------------
+    // RENDERING DASHBOARD CORE UI ELEMENTS
+    // ----------------------------------------------------
+    function updateCoreUI() {
+      const profile = state.profile;
+      const activeCycleDay = profile.currentCycleDay;
+      const activeDayRoutineName = DAY_NAMES[activeCycleDay];
+
+      // Update Top Status Cards
+      document.getElementById('current-day-badge').innerText = `DAY ${activeCycleDay}`;
+      document.getElementById('current-day-name').innerText = activeDayRoutineName;
+      document.getElementById('stat-days-streak').innerText = `${profile.streak} Days`;
+      document.getElementById('stat-rank-badge').innerText = profile.overloadRank;
+
+      // Update button action label based on active day status (Rest vs Work)
+      const actionBtnIcon = document.getElementById('start-action-icon');
+      const actionBtnText = document.getElementById('start-action-text');
+      const actionBtn = document.getElementById('btn-start-action');
+
+      if (activeDayRoutineName.toLowerCase().includes('rest')) {
+        actionBtnIcon.className = "fa-solid fa-mug-hot text-base";
+        actionBtnText.innerText = "LOG REST RECOVERY";
+        actionBtn.className = "group relative px-6 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 rounded-xl font-bold text-slate-950 shadow-xl shadow-amber-950/20 transition hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5";
+      } else {
+        actionBtnIcon.className = "fa-solid fa-dumbbell text-base";
+        actionBtnText.innerText = "START TODAY'S WORKOUT";
+        actionBtn.className = "group relative px-6 py-3.5 bg-gradient-to-r from-brand-500 to-emerald-600 rounded-xl font-bold text-slate-950 shadow-xl shadow-emerald-950/20 transition hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5";
+      }
+
+      // Overload Beat Ratio Calculations
+      let totalLiftsTracked = 0;
+      let beatenLiftsCount = 0;
+      const recentWorkouts = state.history.slice(0, 5);
+
+      recentWorkouts.forEach(session => {
         session.exercises.forEach(ex => {
           ex.sets.forEach(set => {
-            evaluatedSetsCount++;
+            totalLiftsTracked++;
             if (set.beaten || set.baseline) {
-              beatenSetsCount++;
+              beatenLiftsCount++;
             }
           });
         });
       });
 
-      if (evaluatedSetsCount > 0) {
-        calculatedRatio = Math.round((beatenSetsCount / evaluatedSetsCount) * 100);
-      }
-      document.getElementById('stat-beat-ratio').innerText = `${calculatedRatio}%`;
+      const processedRatio = totalLiftsTracked > 0 ? Math.round((beatenLiftsCount / totalLiftsTracked) * 100) : 0;
+      document.getElementById('stat-overload-ratio').innerText = `${processedRatio}%`;
 
-      // Draw timeline highlight
+      // Cycle active schedule timeline boxes highlights
       for (let i = 1; i <= 6; i++) {
-        const dayBox = document.getElementById(`timeline-day-${i}`);
-        if (i === dayNum) {
-          dayBox.className = "timeline-step p-2.5 rounded-xl border border-amber-500/80 bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-900 shadow-lg flex flex-col gap-1 transition-all scale-102";
-          dayBox.querySelector('.uppercase').className = "text-[10px] font-bold text-amber-400 uppercase";
+        const box = document.getElementById(`timeline-box-${i}`);
+        if (i === activeCycleDay) {
+          box.className = "cursor-pointer p-3 rounded-xl border border-brand-500/80 bg-gradient-to-b from-slate-900 to-slate-950 flex flex-col gap-1 transition-all scale-102";
+          box.querySelector('.uppercase').className = "text-[10px] font-black text-brand-500 uppercase";
         } else {
-          dayBox.className = "timeline-step p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 flex flex-col gap-1 transition opacity-70";
-          dayBox.querySelector('.uppercase').className = "text-[10px] font-bold text-slate-500 uppercase";
+          box.className = "cursor-pointer p-3 rounded-xl border border-slate-900 bg-slate-900/30 flex flex-col gap-1 transition-all opacity-60";
+          box.querySelector('.uppercase').className = "text-[10px] font-bold text-slate-500 uppercase";
         }
       }
 
-      // Render logs History List
-      renderHistoryList();
+      // Populate Select Trend dropdown
+      const trendSelect = document.getElementById('exercise-trend-select');
+      const previouslySelected = trendSelect.value;
+      trendSelect.innerHTML = "";
+
+      // Collate all unique names registered across your routines
+      const allRegisteredExerciseNames = new Set();
+      [1, 2, 4, 5].forEach(dayIdx => {
+        (state.routines[dayIdx] || []).forEach(ex => {
+          allRegisteredExerciseNames.add(ex.name);
+        });
+      });
+
+      if (allRegisteredExerciseNames.size === 0) {
+        trendSelect.innerHTML = `<option value="">No custom exercises found</option>`;
+      } else {
+        allRegisteredExerciseNames.forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.innerText = name;
+          if (name === previouslySelected) {
+            opt.selected = true;
+          }
+          trendSelect.appendChild(opt);
+        });
+      }
+
+      // Render configuration blocks and lists
+      renderRoutinesConfiguratorTab();
+      renderHistoryListTimeline();
+      renderHistoryCharts();
     }
 
-    // Navigation Switcher helper
-    window.showSection = function(sectionId) {
-      const dash = document.getElementById('dashboard-view');
-      const activeW = document.getElementById('active-workout-view');
-      
-      if (sectionId === 'dashboard') {
-        dash.classList.remove('hidden');
-        activeW.classList.add('hidden');
-        
-        // Navigation visual triggers
-        document.getElementById('nav-btn-dashboard').className = "flex flex-col items-center gap-1 text-emerald-400 transition";
-        document.getElementById('nav-btn-workout').className = "flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400 transition";
-      } else if (sectionId === 'active-workout') {
-        dash.classList.add('hidden');
-        activeW.classList.remove('hidden');
-        
-        document.getElementById('nav-btn-dashboard').className = "flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-400 transition";
-        document.getElementById('nav-btn-workout').className = "flex flex-col items-center gap-1 text-emerald-400 transition";
-      }
-    };
-
-    window.scrollHistoryToView = function() {
-      showSection('dashboard');
-      setTimeout(() => {
-        document.getElementById('history-container').scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    };
-
     // ----------------------------------------------------
-    // INITIALIZATION RUNTIME
+    // SYSTEM BOOT RUNTIME
     // ----------------------------------------------------
     window.onload = function() {
-      // Local check immediately to minimize blank screens
-      loadFromLocalStorage();
-      updateUI();
-      showSection('dashboard');
+      loadFromLocalFallback();
+      updateCoreUI();
+      showSection('home');
       
-      // Connect Live cloud sync
+      // Sync background Fire data
       initializeFirebase();
     };
 
